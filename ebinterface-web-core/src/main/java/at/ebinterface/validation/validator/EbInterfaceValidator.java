@@ -9,8 +9,8 @@ import javax.xml.transform.dom.DOMSource;
 import javax.xml.transform.sax.SAXSource;
 import javax.xml.validation.Schema;
 import javax.xml.validation.SchemaFactory;
-import javax.xml.validation.Validator;
 
+import org.apache.commons.xml.secure.SecureSchemaFactory;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,8 +22,13 @@ import com.helger.ebinterface.CEbInterface;
 import com.helger.ebinterface.EEbInterfaceVersion;
 import com.helger.ebinterface.visualization.VisualizationManager;
 import com.helger.io.resource.ClassPathResource;
+import com.helger.xml.ls.SimpleLSResourceResolver;
 import com.helger.xml.sax.InputSourceFactory;
 import com.helger.xml.serialize.read.DOMReader;
+import com.helger.xml.serialize.write.EXMLCharMode;
+import com.helger.xml.serialize.write.EXMLIncorrectCharacterHandling;
+import com.helger.xml.serialize.write.EXMLSerializeVersion;
+import com.helger.xml.serialize.write.XMLMaskHelper;
 import com.helger.xml.transform.TransformResultFactory;
 import com.helger.xml.transform.TransformSourceFactory;
 
@@ -45,17 +50,18 @@ public class EbInterfaceValidator
   private static final Logger LOGGER = LoggerFactory.getLogger (EbInterfaceValidator.class);
 
   /**
-   * Validators for checking XML instances against the ebInterface schemas
+   * Schemas for checking XML instances against the ebInterface schemas. Schemas are thread-safe,
+   * validators are not - so a new validator is created for every validation.
    */
-  private static final Validator VALIDATOR_30;
-  private static final Validator VALIDATOR_302;
-  private static final Validator VALIDATOR_40;
-  private static final Validator VALIDATOR_41;
-  private static final Validator VALIDATOR_42;
-  private static final Validator VALIDATOR_43;
-  private static final Validator VALIDATOR_50;
-  private static final Validator VALIDATOR_60;
-  private static final Validator VALIDATOR_61;
+  private static final Schema SCHEMA_30;
+  private static final Schema SCHEMA_302;
+  private static final Schema SCHEMA_40;
+  private static final Schema SCHEMA_41;
+  private static final Schema SCHEMA_42;
+  private static final Schema SCHEMA_43;
+  private static final Schema SCHEMA_50;
+  private static final Schema SCHEMA_60;
+  private static final Schema SCHEMA_61;
 
   @NonNull
   private static Source [] _map (@NonNull final List <ClassPathResource> xsds)
@@ -74,31 +80,23 @@ public class EbInterfaceValidator
   {
     LOGGER.info ("Start initializing ebInterface XML Schemas");
 
-    final SchemaFactory factory = SchemaFactory.newInstance (XMLConstants.W3C_XML_SCHEMA_NS_URI);
+    // The secure factory also secures the validators created from the schemas
+    final SchemaFactory factory = SecureSchemaFactory.newInstance (XMLConstants.W3C_XML_SCHEMA_NS_URI);
+    // The ebInterface schemas reference each other within the classpath - only these local resources
+    // may be resolved, remote ones stay blocked
+    factory.setResourceResolver (new SimpleLSResourceResolver ());
 
     try
     {
-      final Schema schema3p0 = factory.newSchema (_map (CEbInterface.EBINTERFACE_30_XSDS));
-      final Schema schema3p02 = factory.newSchema (_map (CEbInterface.EBINTERFACE_302_XSDS));
-      final Schema schema4p0 = factory.newSchema (_map (CEbInterface.EBINTERFACE_40_XSDS));
-      final Schema schema4p1 = factory.newSchema (_map (CEbInterface.EBINTERFACE_41_XSDS));
-      final Schema schema4p2 = factory.newSchema (_map (CEbInterface.EBINTERFACE_42_XSDS));
-      final Schema schema4p3 = factory.newSchema (_map (CEbInterface.EBINTERFACE_43_XSDS));
-      final Schema schema5p0 = factory.newSchema (_map (CEbInterface.EBINTERFACE_50_XSDS));
-      final Schema schema6p0 = factory.newSchema (_map (CEbInterface.EBINTERFACE_60_XSDS));
-      final Schema schema6p1 = factory.newSchema (_map (CEbInterface.EBINTERFACE_61_XSDS));
-
-      // Create a Validator object, which can be used to validate
-      // an instance document.
-      VALIDATOR_30 = schema3p0.newValidator ();
-      VALIDATOR_302 = schema3p02.newValidator ();
-      VALIDATOR_40 = schema4p0.newValidator ();
-      VALIDATOR_41 = schema4p1.newValidator ();
-      VALIDATOR_42 = schema4p2.newValidator ();
-      VALIDATOR_43 = schema4p3.newValidator ();
-      VALIDATOR_50 = schema5p0.newValidator ();
-      VALIDATOR_60 = schema6p0.newValidator ();
-      VALIDATOR_61 = schema6p1.newValidator ();
+      SCHEMA_30 = factory.newSchema (_map (CEbInterface.EBINTERFACE_30_XSDS));
+      SCHEMA_302 = factory.newSchema (_map (CEbInterface.EBINTERFACE_302_XSDS));
+      SCHEMA_40 = factory.newSchema (_map (CEbInterface.EBINTERFACE_40_XSDS));
+      SCHEMA_41 = factory.newSchema (_map (CEbInterface.EBINTERFACE_41_XSDS));
+      SCHEMA_42 = factory.newSchema (_map (CEbInterface.EBINTERFACE_42_XSDS));
+      SCHEMA_43 = factory.newSchema (_map (CEbInterface.EBINTERFACE_43_XSDS));
+      SCHEMA_50 = factory.newSchema (_map (CEbInterface.EBINTERFACE_50_XSDS));
+      SCHEMA_60 = factory.newSchema (_map (CEbInterface.EBINTERFACE_60_XSDS));
+      SCHEMA_61 = factory.newSchema (_map (CEbInterface.EBINTERFACE_61_XSDS));
     }
     catch (final Exception e)
     {
@@ -153,31 +151,31 @@ public class EbInterfaceValidator
       switch (v)
       {
         case V30:
-          VALIDATOR_30.validate (saxSource);
+          SCHEMA_30.newValidator ().validate (saxSource);
           break;
         case V302:
-          VALIDATOR_302.validate (saxSource);
+          SCHEMA_302.newValidator ().validate (saxSource);
           break;
         case V40:
-          VALIDATOR_40.validate (saxSource);
+          SCHEMA_40.newValidator ().validate (saxSource);
           break;
         case V41:
-          VALIDATOR_41.validate (saxSource);
+          SCHEMA_41.newValidator ().validate (saxSource);
           break;
         case V42:
-          VALIDATOR_42.validate (saxSource);
+          SCHEMA_42.newValidator ().validate (saxSource);
           break;
         case V43:
-          VALIDATOR_43.validate (saxSource);
+          SCHEMA_43.newValidator ().validate (saxSource);
           break;
         case V50:
-          VALIDATOR_50.validate (saxSource);
+          SCHEMA_50.newValidator ().validate (saxSource);
           break;
         case V60:
-          VALIDATOR_60.validate (saxSource);
+          SCHEMA_60.newValidator ().validate (saxSource);
           break;
         case V61:
-          VALIDATOR_61.validate (saxSource);
+          SCHEMA_61.newValidator ().validate (saxSource);
           break;
         default:
           throw new IllegalStateException ("Unsupported version " + v);
@@ -253,7 +251,12 @@ public class EbInterfaceValidator
     }
     catch (final Exception e)
     {
-      return "XSLT Transformation konnte nicht ausgeführt werden. Fehler: " + e.getMessage ();
+      // The result is shown as HTML - the message may contain parts of the document
+      return "XSLT Transformation konnte nicht ausgeführt werden. Fehler: " +
+             new String (XMLMaskHelper.getMaskedXMLText (EXMLSerializeVersion.HTML,
+                                                         EXMLCharMode.TEXT,
+                                                         EXMLIncorrectCharacterHandling.DO_NOT_WRITE_NO_LOG,
+                                                         String.valueOf (e.getMessage ())));
     }
   }
 }

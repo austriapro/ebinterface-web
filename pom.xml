@@ -84,6 +84,13 @@
         <version>8.1.1</version>
       </dependency>
 
+      <!-- Secure configuration of the JAXP XML factories -->
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-secure-xml</artifactId>
+        <version>1.1.1</version>
+      </dependency>
+
       <!-- ebInterface rendering for PDF rendering and ZUGFeRD generation-->
       <dependency>
         <groupId>at.austriapro</groupId>

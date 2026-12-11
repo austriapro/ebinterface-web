@@ -10,6 +10,7 @@ import org.apache.wicket.markup.html.form.SubmitLink;
 import org.apache.wicket.markup.html.form.upload.FileUpload;
 import org.apache.wicket.markup.html.form.upload.FileUploadField;
 import org.apache.wicket.markup.html.panel.FeedbackPanel;
+import org.apache.wicket.util.string.Strings;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -263,7 +264,7 @@ public final class EbiToXRechnungForm extends Form <Object>
       aErrorLog.append ("<b>Bei der ebInterface-XRechnung-Konvertierung sind folgende Fehler aufgetreten:</b><br/>");
       for (final IError error : aConvertErrorList.getAllErrors ())
       {
-        aErrorLog.append (error.getErrorFieldName ()).append (":<br/>").append (error.getErrorText (aDisplayLocale)).append ("<br/><br/>");
+        aErrorLog.append (Strings.escapeMarkup (error.getErrorFieldName ())).append (":<br/>").append (Strings.escapeMarkup (error.getErrorText (aDisplayLocale))).append ("<br/><br/>");
       }
       aUBLXML = null;
     }
