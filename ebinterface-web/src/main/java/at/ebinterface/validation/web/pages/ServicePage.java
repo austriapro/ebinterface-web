@@ -1,10 +1,9 @@
 package at.ebinterface.validation.web.pages;
 
-import javax.annotation.Nullable;
-
 import org.apache.wicket.markup.html.panel.EmptyPanel;
+import org.jspecify.annotations.Nullable;
 
-import com.helger.commons.annotation.UsedViaReflection;
+import com.helger.annotation.style.UsedViaReflection;
 
 import at.ebinterface.validation.validator.ValidationResult;
 import at.ebinterface.validation.web.pages.resultpages.ResultPanel;

@@ -1,8 +1,8 @@
 package at.ebinterface.validation.parser;
 
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NonNull;
 
-import com.helger.commons.annotation.Nonempty;
+import com.helger.annotation.Nonempty;
 import com.helger.ebinterface.EEbInterfaceVersion;
 
 public class EbiVersion
@@ -11,14 +11,14 @@ public class EbiVersion
   private final boolean m_bSigned;
   private final String m_sSignatureNamespacePrefix;
 
-  public EbiVersion (@Nonnull final EEbInterfaceVersion eVersion, final boolean bSigned, @Nonnull final String sSignatureNamespacePrefix)
+  public EbiVersion (@NonNull final EEbInterfaceVersion eVersion, final boolean bSigned, @NonNull final String sSignatureNamespacePrefix)
   {
     m_eVersion = eVersion;
     m_bSigned = bSigned;
     m_sSignatureNamespacePrefix = sSignatureNamespacePrefix;
   }
 
-  @Nonnull
+  @NonNull
   public EEbInterfaceVersion getVersion ()
   {
     return m_eVersion;
@@ -34,13 +34,13 @@ public class EbiVersion
     return m_bSigned;
   }
 
-  @Nonnull
+  @NonNull
   public String getSignatureNamespacePrefix ()
   {
     return m_sSignatureNamespacePrefix;
   }
 
-  @Nonnull
+  @NonNull
   @Nonempty
   public String getCaption ()
   {

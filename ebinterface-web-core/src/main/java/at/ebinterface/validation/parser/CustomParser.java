@@ -1,10 +1,9 @@
 package at.ebinterface.validation.parser;
 
-import javax.annotation.Nonnull;
-
+import org.jspecify.annotations.NonNull;
 import org.w3c.dom.Document;
 
-import com.helger.commons.string.StringHelper;
+import com.helger.base.string.StringHelper;
 import com.helger.ebinterface.EEbInterfaceVersion;
 
 import at.ebinterface.validation.exception.NamespaceUnknownException;
@@ -24,8 +23,8 @@ public enum CustomParser
    *
    * @return version and never <code>null</code>
    */
-  @Nonnull
-  public EbiVersion getEbInterfaceDetails (@Nonnull final Document aDoc) throws NamespaceUnknownException
+  @NonNull
+  public EbiVersion getEbInterfaceDetails (@NonNull final Document aDoc) throws NamespaceUnknownException
   {
     // Instantiate per call to avoid threading issues
     final CustomHandler customHandler = new CustomHandler ();

@@ -3,8 +3,6 @@ package at.ebinterface.validation.web.pages.convert;
 import java.io.IOException;
 import java.util.Locale;
 
-import javax.annotation.Nonnull;
-
 import org.apache.wicket.Application;
 import org.apache.wicket.feedback.ContainerFeedbackMessageFilter;
 import org.apache.wicket.markup.html.WebPage;
@@ -16,14 +14,15 @@ import org.apache.wicket.markup.html.form.upload.FileUploadField;
 import org.apache.wicket.markup.html.panel.FeedbackPanel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.ResourceModel;
+import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.helger.commons.collection.impl.CommonsArrayList;
-import com.helger.commons.collection.impl.ICommonsList;
-import com.helger.commons.error.IError;
-import com.helger.commons.error.list.ErrorList;
-import com.helger.commons.io.stream.StreamHelper;
+import com.helger.base.io.stream.StreamHelper;
+import com.helger.collection.commons.CommonsArrayList;
+import com.helger.collection.commons.ICommonsList;
+import com.helger.diagnostics.error.IError;
+import com.helger.diagnostics.error.list.ErrorList;
 import com.helger.ebinterface.EEbInterfaceVersion;
 import com.helger.ebinterface.EbInterface41Marshaller;
 import com.helger.ebinterface.EbInterface42Marshaller;
@@ -38,7 +37,7 @@ import com.helger.ebinterface.v50.Ebi50InvoiceType;
 import com.helger.ebinterface.v60.Ebi60InvoiceType;
 import com.helger.ebinterface.v61.Ebi61InvoiceType;
 import com.helger.jaxb.validation.WrappedCollectingValidationEventHandler;
-import com.helger.ubl21.UBL21Reader;
+import com.helger.ubl21.UBL21Marshaller;
 
 import at.austriapro.ebinterface.ubl.from.IToEbinterfaceSettings;
 import at.austriapro.ebinterface.ubl.from.ToEbinterfaceSettings;
@@ -99,7 +98,7 @@ public final class XRechnungToEbiForm extends Form <Object>
    */
   private final Class <? extends WebPage> m_aReturnPage;
 
-  public XRechnungToEbiForm (final String id, @Nonnull final Class <? extends WebPage> aReturnPage)
+  public XRechnungToEbiForm (final String id, @NonNull final Class <? extends WebPage> aReturnPage)
   {
     super (id);
     m_aReturnPage = aReturnPage;
@@ -172,14 +171,14 @@ public final class XRechnungToEbiForm extends Form <Object>
     // Read UBL
     final ErrorList aReadErrors = new ErrorList ();
     // First try Invoice
-    final InvoiceType aUBLInvoice = UBL21Reader.invoice ()
+    final InvoiceType aUBLInvoice = UBL21Marshaller.invoice ()
                                                .setValidationEventHandler (new WrappedCollectingValidationEventHandler (aReadErrors))
                                                .read (uploadedData);
     CreditNoteType aUBLCreditNote = null;
     if (aUBLInvoice == null)
     {
       // Try CreditNote
-      aUBLCreditNote = UBL21Reader.creditNote ()
+      aUBLCreditNote = UBL21Marshaller.creditNote ()
                                   .setValidationEventHandler (new WrappedCollectingValidationEventHandler (aReadErrors))
                                   .read (uploadedData);
     }

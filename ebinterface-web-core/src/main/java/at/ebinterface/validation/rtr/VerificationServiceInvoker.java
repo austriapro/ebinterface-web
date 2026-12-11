@@ -5,8 +5,6 @@ import java.net.Authenticator;
 import java.net.PasswordAuthentication;
 import java.util.Properties;
 
-import javax.xml.ws.BindingProvider;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -15,6 +13,7 @@ import at.ebinterface.validation.rtr.generated.VerificationService;
 import at.ebinterface.validation.rtr.generated.VerificationServicePortType;
 import at.ebinterface.validation.rtr.generated.VerifyDocumentRequest;
 import at.ebinterface.validation.rtr.generated.VerifyDocumentResponse;
+import jakarta.xml.ws.BindingProvider;
 
 /**
  * Used to invoke the validation service - adds the HTTP basic parameters to the
