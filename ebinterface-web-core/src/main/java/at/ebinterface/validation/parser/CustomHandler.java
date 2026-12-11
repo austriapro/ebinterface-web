@@ -1,8 +1,7 @@
 package at.ebinterface.validation.parser;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
@@ -40,7 +39,7 @@ public class CustomHandler
       }
   }
 
-  private void _parseRecursive (@Nonnull final Node node)
+  private void _parseRecursive (@NonNull final Node node)
   {
     if (node.getNodeType () == Node.ELEMENT_NODE)
       _evalElement ((Element) node);
@@ -66,7 +65,7 @@ public class CustomHandler
       _parseRecursive (node);
   }
 
-  @Nonnull
+  @NonNull
   public String getFoundNameSpace ()
   {
     return foundNameSpace;
@@ -77,7 +76,7 @@ public class CustomHandler
     return containsSignature;
   }
 
-  @Nonnull
+  @NonNull
   public String getSignatureNamespacePrefix ()
   {
     return signatureNamespacePrefix;

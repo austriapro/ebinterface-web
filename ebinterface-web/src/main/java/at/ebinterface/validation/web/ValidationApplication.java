@@ -9,7 +9,7 @@ import org.apache.wicket.protocol.http.WebApplication;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.helger.commons.string.StringHelper;
+import com.helger.base.string.StringHelper;
 
 import at.ebinterface.validation.validator.EbInterfaceValidator;
 import at.ebinterface.validation.web.pages.LabsPage;

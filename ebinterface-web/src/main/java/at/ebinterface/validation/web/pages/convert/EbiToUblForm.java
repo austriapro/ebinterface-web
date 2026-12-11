@@ -3,9 +3,6 @@ package at.ebinterface.validation.web.pages.convert;
 import java.io.IOException;
 import java.util.Locale;
 
-import javax.annotation.Nonnull;
-import javax.xml.bind.ValidationEventHandler;
-
 import org.apache.wicket.feedback.ContainerFeedbackMessageFilter;
 import org.apache.wicket.markup.html.WebPage;
 import org.apache.wicket.markup.html.form.Form;
@@ -13,19 +10,26 @@ import org.apache.wicket.markup.html.form.SubmitLink;
 import org.apache.wicket.markup.html.form.upload.FileUpload;
 import org.apache.wicket.markup.html.form.upload.FileUploadField;
 import org.apache.wicket.markup.html.panel.FeedbackPanel;
+import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 
-import com.helger.commons.collection.impl.CommonsArrayList;
-import com.helger.commons.collection.impl.ICommonsList;
-import com.helger.commons.error.IError;
-import com.helger.commons.error.list.ErrorList;
-import com.helger.commons.error.list.IErrorList;
-import com.helger.commons.io.stream.StreamHelper;
-import com.helger.commons.string.StringHelper;
+import com.helger.base.io.stream.StreamHelper;
+import com.helger.base.string.StringImplode;
+import com.helger.collection.commons.CommonsArrayList;
+import com.helger.collection.commons.ICommonsList;
+import com.helger.diagnostics.error.IError;
+import com.helger.diagnostics.error.list.ErrorList;
+import com.helger.diagnostics.error.list.IErrorList;
 import com.helger.ebinterface.EEbInterfaceVersion;
-import com.helger.ebinterface.builder.EbInterfaceReader;
+import com.helger.ebinterface.EbInterface40Marshaller;
+import com.helger.ebinterface.EbInterface41Marshaller;
+import com.helger.ebinterface.EbInterface42Marshaller;
+import com.helger.ebinterface.EbInterface43Marshaller;
+import com.helger.ebinterface.EbInterface50Marshaller;
+import com.helger.ebinterface.EbInterface60Marshaller;
+import com.helger.ebinterface.EbInterface61Marshaller;
 import com.helger.ebinterface.v40.Ebi40InvoiceType;
 import com.helger.ebinterface.v41.Ebi41InvoiceType;
 import com.helger.ebinterface.v42.Ebi42InvoiceType;
@@ -34,8 +38,7 @@ import com.helger.ebinterface.v50.Ebi50InvoiceType;
 import com.helger.ebinterface.v60.Ebi60InvoiceType;
 import com.helger.ebinterface.v61.Ebi61InvoiceType;
 import com.helger.jaxb.validation.WrappedCollectingValidationEventHandler;
-import com.helger.ubl21.UBL21Validator;
-import com.helger.ubl21.UBL21Writer;
+import com.helger.ubl21.UBL21Marshaller;
 import com.helger.xml.serialize.read.DOMReader;
 
 import at.austriapro.ebinterface.ubl.to.EbInterface40ToInvoiceConverter;
@@ -49,6 +52,7 @@ import at.ebinterface.validation.exception.NamespaceUnknownException;
 import at.ebinterface.validation.parser.CustomParser;
 import at.ebinterface.validation.web.Constants;
 import at.ebinterface.validation.web.pages.convert.result.ResultPageEbiToUbl;
+import jakarta.xml.bind.ValidationEventHandler;
 import oasis.names.specification.ubl.schema.xsd.invoice_21.InvoiceType;
 
 /**
@@ -82,7 +86,7 @@ public final class EbiToUblForm extends Form <Object>
    */
   private final Class <? extends WebPage> m_aReturnPage;
 
-  public EbiToUblForm (final String id, @Nonnull final Class <? extends WebPage> aReturnPage)
+  public EbiToUblForm (final String id, @NonNull final Class <? extends WebPage> aReturnPage)
   {
     super (id);
     m_aReturnPage = aReturnPage;
@@ -148,7 +152,7 @@ public final class EbiToUblForm extends Form <Object>
     if (!POSSIBLE_EBI_VERSIONS.contains (eVersion))
     {
       error ("Es können nur ebInterface-Dateien in den folgenden Versionen konvertiert werden: " +
-             StringHelper.getImplodedMapped (", ", POSSIBLE_EBI_VERSIONS, x -> x.getVersion ().getAsString (false, true)));
+             StringImplode.getImplodedMapped (", ", POSSIBLE_EBI_VERSIONS, x -> x.getVersion ().getAsString (false, true)));
       onError ();
       return;
     }
@@ -162,25 +166,25 @@ public final class EbiToUblForm extends Form <Object>
     switch (eVersion)
     {
       case V40:
-        aParsedInvoice = EbInterfaceReader.ebInterface40 ().setValidationEventHandler (aValidationHdl).read (uploadedData);
+        aParsedInvoice = new EbInterface40Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
         break;
       case V41:
-        aParsedInvoice = EbInterfaceReader.ebInterface41 ().setValidationEventHandler (aValidationHdl).read (uploadedData);
+        aParsedInvoice = new EbInterface41Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
         break;
       case V42:
-        aParsedInvoice = EbInterfaceReader.ebInterface42 ().setValidationEventHandler (aValidationHdl).read (uploadedData);
+        aParsedInvoice = new EbInterface42Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
         break;
       case V43:
-        aParsedInvoice = EbInterfaceReader.ebInterface43 ().setValidationEventHandler (aValidationHdl).read (uploadedData);
+        aParsedInvoice = new EbInterface43Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
         break;
       case V50:
-        aParsedInvoice = EbInterfaceReader.ebInterface50 ().setValidationEventHandler (aValidationHdl).read (uploadedData);
+        aParsedInvoice = new EbInterface50Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
         break;
       case V60:
-        aParsedInvoice = EbInterfaceReader.ebInterface60 ().setValidationEventHandler (aValidationHdl).read (uploadedData);
+        aParsedInvoice = new EbInterface60Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
         break;
       case V61:
-        aParsedInvoice = EbInterfaceReader.ebInterface61 ().setValidationEventHandler (aValidationHdl).read (uploadedData);
+        aParsedInvoice = new EbInterface61Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
         break;
       default:
         throw new IllegalStateException ("Internal inconsistency: " + eVersion);
@@ -237,7 +241,7 @@ public final class EbiToUblForm extends Form <Object>
     }
 
     // Check if the result is okay or not
-    final IErrorList aUBLErrorList = UBL21Validator.invoice ().validate (aUBLInvoice);
+    final IErrorList aUBLErrorList = UBL21Marshaller.invoice ().validate (aUBLInvoice);
 
     final StringBuilder aErrorLog = new StringBuilder ();
     final byte [] aUBLXML;
@@ -255,7 +259,7 @@ public final class EbiToUblForm extends Form <Object>
       LOGGER.info ("Conversion from ebInterface to UBL Invoice was successful");
       // No need to collect errors here, because the validation was already
       // performed previously
-      aUBLXML = UBL21Writer.invoice ().getAsBytes (aUBLInvoice);
+      aUBLXML = UBL21Marshaller.invoice ().getAsBytes (aUBLInvoice);
     }
 
     // Redirect

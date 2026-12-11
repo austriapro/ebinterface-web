@@ -3,7 +3,6 @@ package at.ebinterface.validation.validator;
 import java.io.IOException;
 import java.util.List;
 
-import javax.annotation.Nonnull;
 import javax.xml.XMLConstants;
 import javax.xml.transform.Source;
 import javax.xml.transform.dom.DOMSource;
@@ -12,16 +11,17 @@ import javax.xml.validation.Schema;
 import javax.xml.validation.SchemaFactory;
 import javax.xml.validation.Validator;
 
+import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 
-import com.helger.commons.io.resource.ClassPathResource;
-import com.helger.commons.io.stream.NonBlockingStringWriter;
+import com.helger.base.io.nonblocking.NonBlockingStringWriter;
 import com.helger.ebinterface.CEbInterface;
 import com.helger.ebinterface.EEbInterfaceVersion;
 import com.helger.ebinterface.visualization.VisualizationManager;
+import com.helger.io.resource.ClassPathResource;
 import com.helger.xml.sax.InputSourceFactory;
 import com.helger.xml.serialize.read.DOMReader;
 import com.helger.xml.transform.TransformResultFactory;
@@ -57,8 +57,8 @@ public class EbInterfaceValidator
   private static final Validator VALIDATOR_60;
   private static final Validator VALIDATOR_61;
 
-  @Nonnull
-  private static Source [] _map (@Nonnull final List <ClassPathResource> xsds)
+  @NonNull
+  private static Source [] _map (@NonNull final List <ClassPathResource> xsds)
   {
     final int nLen = xsds.size ();
     final Source [] ret = new Source [nLen];
