@@ -3,7 +3,7 @@
   <parent>
     <groupId>com.helger</groupId>
     <artifactId>parent-pom</artifactId>
-    <version>1.11.5</version>
+    <version>1.12.0</version>
   </parent>
   <groupId>at.austriapro</groupId>
   <artifactId>ebinterface-web-parent</artifactId>
@@ -96,8 +96,9 @@
       <dependency>
         <groupId>com.helger</groupId>
         <artifactId>ph-jaxws-pom</artifactId>
-        <version>1.2.0</version>
+        <version>1.3.2</version>
         <type>pom</type>
+        <scope>import</scope>
       </dependency>
 
       <!-- ebInterface rendering for PDF rendering and ZUGFeRD generation-->
@@ -123,7 +124,7 @@
       <dependency>
         <groupId>org.apache.wicket</groupId>
         <artifactId>wicket-core</artifactId>
-        <version>8.17.0</version>
+        <version>8.20.0</version>
       </dependency>
 
       <!-- Last version for SLF4J 1.x -->

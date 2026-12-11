@@ -53,9 +53,12 @@
     <!-- Java9 onwards:
      -->
     <dependency>
-      <groupId>com.helger</groupId>
-      <artifactId>ph-jaxws-pom</artifactId>
-      <type>pom</type>
+      <groupId>jakarta.xml.ws</groupId>
+      <artifactId>jakarta.xml.ws-api</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.sun.xml.ws</groupId>
+      <artifactId>jaxws-rt</artifactId>
     </dependency>
 
     <dependency>
