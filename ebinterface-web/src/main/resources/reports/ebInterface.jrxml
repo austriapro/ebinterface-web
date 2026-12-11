@@ -820,7 +820,7 @@
 + ($F{biller.Contact.Phone} == null ? "" : ("Kontakt Telefon: "+$F{biller.Contact.Phone}+"<br>"))
 + ($F{biller.Contact.Email} == null ? "" : ("Kontakt Email: "+$F{biller.Contact.Email}+"<br>"))
 + ($F{biller.InvoiceRecipientsBillerID} == null ? "" : ("Kennung beim Rechnungsempfänger: "+$F{biller.InvoiceRecipientsBillerID}+"<br>"))
-+"</html>"]]></textFieldExpression>
++"&#160;</html>"]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement key="" positionType="Float" x="0" y="15" width="250" height="15" uuid="0582ed23-3569-4947-843d-fe1ee93c5192">
@@ -856,7 +856,7 @@
 + ($F{invoicerecipient.billerid} == null ? "" : ("Kennung beim Rechnungssteller: "+$F{invoicerecipient.billerid}+"<br>"))
 + ($F{invoicerecipient.AccountingArea} == null ? "" : ("Einkaufsorganisation: "+$F{invoicerecipient.AccountingArea}+"<br>"))
 + ($F{invoicerecipient.SubOrganizationID} == null ? "" : ("Suborganisation: "+$F{invoicerecipient.SubOrganizationID}+"<br>"))
-+"</html>"]]></textFieldExpression>
++"&#160;</html>"]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true">
 					<reportElement key="" positionType="Float" x="0" y="30" width="250" height="15" uuid="004b68e4-a724-4e53-b064-2a5ff02e4354">
@@ -890,7 +890,7 @@
 + ($F{delivery.Contact.Name} == null ? "" : ("Kontakt Name: "+$F{delivery.Contact.Name}+"<br>"))
 + ($F{delivery.Contact.Phone} == null ? "" : ("Kontakt Telefon: "+$F{delivery.Contact.Phone}+"<br>"))
 + ($F{delivery.Contact.Email} == null ? "" : ("Kontakt Email: "+$F{delivery.Contact.Email}+"<br>"))
-+"</html>"]]></textFieldExpression>
++"&#160;</html>"]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement key="" positionType="Float" x="299" y="15" width="183" height="15" uuid="7e9ba569-9f10-4c5f-a90b-8aad37a54e9f">
@@ -925,7 +925,7 @@
 + ($F{orderingparty.Contact.Phone} == null ? "" : ("Kontakt Telefon: "+$F{orderingparty.Contact.Phone}+"<br>"))
 + ($F{orderingparty.Contact.Email} == null ? "" : ("Kontakt Email: "+$F{orderingparty.Contact.Email}+"<br>"))
 + ($F{orderingparty.billerid} == null ? "" : ("Kennung beim Rechnungssteller: "+$F{orderingparty.billerid}+"<br>"))
-+"</html>"]]></textFieldExpression>
++"&#160;</html>"]]></textFieldExpression>
 				</textField>
 				<textField isStretchWithOverflow="true" pattern="" isBlankWhenNull="true">
 					<reportElement key="" positionType="Float" x="0" y="45" width="479" height="15" backcolor="#BAAFAF" uuid="27a09327-b9e8-49f1-8450-08a7da14488d">
@@ -1857,7 +1857,7 @@ $F{beneficiaryaccount.PaymentReference}+
 								<textFieldExpression><![CDATA[$F{reduction.comment}]]></textFieldExpression>
 							</textField>
 							<textField isBlankWhenNull="true">
-								<reportElement key="" x="300" y="0" width="67" height="12" isPrintInFirstWholeBand="true" printWhenGroupChanges="ItemGroup" uuid="fa823bc9-8da7-4586-b9fb-0376a65cfc48">
+								<reportElement key="" x="300" y="0" width="67" height="12" isPrintInFirstWholeBand="true" uuid="fa823bc9-8da7-4586-b9fb-0376a65cfc48">
 									<property name="local_mesure_unitheight" value="pixel"/>
 									<property name="com.jaspersoft.studio.unit.height" value="px"/>
 									<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
@@ -1903,7 +1903,7 @@ $F{beneficiaryaccount.PaymentReference}+
 								<textFieldExpression><![CDATA[$F{reduction.parentname}.equals("Reduction") ? "Abschlag" : "Zuschlag"]]></textFieldExpression>
 							</textField>
 							<textField isBlankWhenNull="true">
-								<reportElement key="" x="230" y="0" width="67" height="12" isPrintInFirstWholeBand="true" printWhenGroupChanges="ItemGroup" uuid="de4036ef-6e7e-4f90-9bee-2e1838dda50b">
+								<reportElement key="" x="230" y="0" width="67" height="12" isPrintInFirstWholeBand="true" uuid="de4036ef-6e7e-4f90-9bee-2e1838dda50b">
 									<property name="local_mesure_unitheight" value="pixel"/>
 									<property name="com.jaspersoft.studio.unit.height" value="px"/>
 									<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
@@ -2086,7 +2086,7 @@ $F{beneficiaryaccount.PaymentReference}+
 								<textFieldExpression><![CDATA[$F{relateddocument.parentname}.equals("CancelledOriginalDocument")?"Ja":"Nein"]]></textFieldExpression>
 							</textField>
 							<textField isBlankWhenNull="true">
-								<reportElement key="" x="221" y="0" width="84" height="12" isPrintInFirstWholeBand="true" printWhenGroupChanges="ItemGroup" uuid="47e7c98c-4efb-4fc6-b277-cfab97abe963">
+								<reportElement key="" x="221" y="0" width="84" height="12" isPrintInFirstWholeBand="true" uuid="47e7c98c-4efb-4fc6-b277-cfab97abe963">
 									<property name="local_mesure_unitheight" value="pixel"/>
 									<property name="com.jaspersoft.studio.unit.height" value="px"/>
 									<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
@@ -2118,7 +2118,7 @@ $F{beneficiaryaccount.PaymentReference}+
 								<textFieldExpression><![CDATA[at.austriapro.rendering.Translator.translate($F{relateddocument.documenttype}, $P{REPORT_LOCALE})]]></textFieldExpression>
 							</textField>
 							<textField isBlankWhenNull="true">
-								<reportElement key="" x="122" y="0" width="98" height="12" isPrintInFirstWholeBand="true" printWhenGroupChanges="ItemGroup" uuid="b8341b4b-2860-4de9-9138-834d4f194bde">
+								<reportElement key="" x="122" y="0" width="98" height="12" isPrintInFirstWholeBand="true" uuid="b8341b4b-2860-4de9-9138-834d4f194bde">
 									<property name="local_mesure_unitheight" value="pixel"/>
 									<property name="com.jaspersoft.studio.unit.height" value="px"/>
 									<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
