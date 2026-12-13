@@ -16,7 +16,7 @@
                 </p>
                 <a href="http://formular.ebinterface.at" target="_blank" class="btn-wko">Rechnung online erstellen</a>
 
-                <p style="font-size:12px; color: grey; margin-top: 15px;">Dieser Button führt Sie direkt zum ebInterface Online-Formular.</p>
+                <p class="hint-text">Dieser Button führt Sie direkt zum ebInterface Online-Formular.</p>
 
                 <hr class="section-line"/>
                 <form wicket:id="inputForm">
@@ -29,7 +29,7 @@
 
                     <div class="alert alert-danger" wicket:id="feedback"></div>
                     <div class="uploadFile">
-                        <input class="inputFile" type="file" id="fileInput1" wicket:id="fileInput" onchange="getFileName('fileInput1','uploadText')"/>
+                        <input class="inputFile" type="file" id="fileInput1" wicket:id="fileInput" />
                         <label for="fileInput1"><i class="fas fa-file"></i>&nbsp;durchsuchen</label>
                         <p class="upload-label" id="uploadText">Keine Datei ausgewählt</p>
                     </div>
@@ -39,7 +39,7 @@
                         <button class="btn-wko" type="submit" wicket:id="submitButtonVisualizePDF">Rechnung als PDF anzeigen</button>
                     </div>
 
-                    <p style="font-size:12px; color: grey; margin-top: 15px;">Wählen Sie eine ebInterface Datei von Ihrer Festplatte aus.</p>
+                    <p class="hint-text">Wählen Sie eine ebInterface Datei von Ihrer Festplatte aus.</p>
                 </form>
 
                 <hr class="section-line"/>

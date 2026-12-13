@@ -846,7 +846,7 @@
 				<reportElement x="-1" y="22" width="482" height="75" uuid="4e287359-799a-4c6c-90a9-c421c2d90b3f">
 					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
 				</reportElement>
-				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 					<reportElement key="" positionType="Float" x="0" y="0" width="482" height="15" uuid="6ce86186-a5a1-4c29-8b52-4428c30ee7b8">
 						<property name="local_mesure_unitheight" value="pixel"/>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -880,7 +880,7 @@
 + ($F{biller.InvoiceRecipientsBillerID} == null ? "" : ("Kennung beim Rechnungsempfänger: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{biller.InvoiceRecipientsBillerID})+"<br>"))
 +"&#160;</html>"]]></textFieldExpression>
 				</textField>
-				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 					<reportElement key="" positionType="Float" x="0" y="15" width="250" height="15" uuid="0582ed23-3569-4947-843d-fe1ee93c5192">
 						<property name="local_mesure_unitheight" value="pixel"/>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -916,7 +916,7 @@
 + ($F{invoicerecipient.SubOrganizationID} == null ? "" : ("Suborganisation: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{invoicerecipient.SubOrganizationID})+"<br>"))
 +"&#160;</html>"]]></textFieldExpression>
 				</textField>
-				<textField isStretchWithOverflow="true">
+				<textField textAdjust="StretchHeight">
 					<reportElement key="" positionType="Float" x="0" y="30" width="250" height="15" uuid="004b68e4-a724-4e53-b064-2a5ff02e4354">
 						<property name="local_mesure_unitheight" value="pixel"/>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -948,7 +948,7 @@
 + ($F{delivery.Contact.AdditionalInformation} == null ? "" : (net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{delivery.Contact.AdditionalInformation}).replace ("\n", "<br>")+"<br>"))
 +"&#160;</html>"]]></textFieldExpression>
 				</textField>
-				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 					<reportElement key="" positionType="Float" x="299" y="15" width="183" height="15" uuid="7e9ba569-9f10-4c5f-a90b-8aad37a54e9f">
 						<property name="local_mesure_unitheight" value="pixel"/>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -983,7 +983,7 @@
 + ($F{orderingparty.billerid} == null ? "" : ("Kennung beim Rechnungssteller: "+net.sf.jasperreports.engine.util.JRStringUtil.htmlEncode ($F{orderingparty.billerid})+"<br>"))
 +"&#160;</html>"]]></textFieldExpression>
 				</textField>
-				<textField isStretchWithOverflow="true" pattern="" isBlankWhenNull="true">
+				<textField textAdjust="StretchHeight" pattern="" isBlankWhenNull="true">
 					<reportElement key="" positionType="Float" x="0" y="45" width="479" height="15" backcolor="#BAAFAF" uuid="27a09327-b9e8-49f1-8450-08a7da14488d">
 						<property name="local_mesure_unitheight" value="pixel"/>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -1017,7 +1017,7 @@
 + ($F{orderingparty.orderDescription}== null ? "" : "Bestellhinweis (Besteller):\t" + $F{orderingparty.orderDescription}+"\n")
 + ($F{document.headerdescription}== null ? "" : $F{document.headerdescription})).trim()]]></textFieldExpression>
 				</textField>
-				<textField isStretchWithOverflow="true" pattern="" isBlankWhenNull="true">
+				<textField textAdjust="StretchHeight" pattern="" isBlankWhenNull="true">
 					<reportElement key="" positionType="Float" x="0" y="60" width="479" height="15" backcolor="#BAAFAF" uuid="55477d48-f66a-4bdc-bf27-909d40e5c247">
 						<property name="local_mesure_unitheight" value="pixel"/>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -1174,7 +1174,7 @@
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 			</line>
-			<textField isStretchWithOverflow="true" pattern="###,###,##0.00" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" pattern="###,###,##0.00" isBlankWhenNull="true">
 				<reportElement key="" x="338" y="2" width="50" height="12" uuid="1d4c62cf-844c-40ae-b7e6-c09855a54f88">
 					<property name="local_mesure_unitwidth" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
@@ -1244,7 +1244,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 			</line>
-			<textField isStretchWithOverflow="true" pattern="###,###,##0.00" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" pattern="###,###,##0.00" isBlankWhenNull="true">
 				<reportElement key="" x="338" y="1" width="48" height="24" uuid="2e8361ea-547b-46d9-b001-1b6df02b1b50">
 					<property name="local_mesure_unitwidth" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
@@ -1283,7 +1283,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{detail.lineitemamount}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement key="" x="27" y="1" width="198" height="11" uuid="c3b8d8de-3f55-4080-a480-0f8edf1d4ac0">
 					<property name="local_mesure_unitheight" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -1365,7 +1365,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{detail.posnumber}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" pattern="" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" pattern="" isBlankWhenNull="true">
 				<reportElement key="" x="226" y="1" width="53" height="11" uuid="97056e7e-e49c-4fe0-9e23-c7478fb62c08">
 					<property name="local_mesure_unitwidth" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -1375,7 +1375,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{detail.quantity}==null ? "" : String.format($P{REPORT_LOCALE}, "%,1.2f", $F{detail.quantity})]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement key="" x="282" y="1" width="55" height="11" uuid="88cc4913-2171-4f1c-b614-415fb626f2cc">
 					<property name="local_mesure_unitwidth" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -1396,7 +1396,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 			</line>
-			<textField isStretchWithOverflow="true" pattern="###,###,##0.00" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" pattern="###,###,##0.00" isBlankWhenNull="true">
 				<reportElement key="" x="445" y="1" width="35" height="11" uuid="8e23d48d-61b3-4405-9b0d-7ac016a85c77">
 					<property name="local_mesure_unitwidth" value="pixel"/>
 				</reportElement>
@@ -1421,7 +1421,7 @@
 						<dataSourceExpression><![CDATA[((net.sf.jasperreports.engine.data.JRXmlDataSource)$P{REPORT_DATA_SOURCE}).subDataSource("/ListLineItem/ReductionAndSurchargeListLineItemDetails/ReductionListLineItem | /ListLineItem/ReductionAndSurchargeListLineItemDetails/SurchargeListLineItem | /ListLineItem/ReductionAndSurchargeListLineItemDetails/OtherVATableTaxListLineItem")]]></dataSourceExpression>
 					</datasetRun>
 					<jr:listContents height="13" width="193">
-						<textField isStretchWithOverflow="true">
+						<textField textAdjust="StretchHeight">
 							<reportElement x="0" y="0" width="190" height="13" uuid="8c055d03-c942-448e-b9c7-d3b470b3b8fc"/>
 							<textElement>
 								<font size="8"/>
@@ -1773,7 +1773,7 @@ $F{beneficiaryaccount.IBAN}+"\n"+
 						</datasetParameter>
 					</datasetRun>
 					<jr:listContents height="17" width="482">
-						<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+						<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 							<reportElement x="0" y="0" width="360" height="17" uuid="f2173aef-8d39-4016-a627-a74394305f6e"/>
 							<textElement textAlignment="Right">
 								<font size="9"/>
@@ -2012,7 +2012,7 @@ $F{beneficiaryaccount.IBAN}+"\n"+
 								</textElement>
 								<textFieldExpression><![CDATA[$F{reduction.amount} != null ? String.format($P{REPORT_LOCALE},"%,1.2f", $F{reduction.amount}) : ($F{reduction.percentage} != null && $F{reduction.baseamount} != null ? String.format($P{REPORT_LOCALE},"%,1.2f", $F{reduction.percentage}*$F{reduction.baseamount}/100) : "")]]></textFieldExpression>
 							</textField>
-							<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 								<reportElement key="" x="440" y="0" width="40" height="12" isPrintInFirstWholeBand="true" uuid="6961e85e-c82b-4d25-964b-aca1b1ae601f">
 									<property name="local_mesure_unitheight" value="pixel"/>
 									<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -2229,7 +2229,7 @@ $F{beneficiaryaccount.IBAN}+"\n"+
 								</textElement>
 								<textFieldExpression><![CDATA[$F{relateddocument.invoicedate} != null ? new SimpleDateFormat("dd.MM.yyyy").format($F{relateddocument.invoicedate}) : "CancelledOriginalDocument".equals($F{relateddocument.parentname}) ? "unbekannt" : ""]]></textFieldExpression>
 							</textField>
-							<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 								<reportElement key="" x="308" y="0" width="174" height="12" isPrintInFirstWholeBand="true" uuid="b744546c-e745-4714-9e2d-86d82a619c6f">
 									<property name="local_mesure_unitheight" value="pixel"/>
 									<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -2424,7 +2424,7 @@ $F{beneficiaryaccount.IBAN}+"\n"+
 			</textField>
 			<frame>
 				<reportElement positionType="Float" x="0" y="260" width="483" height="68" uuid="7324bf48-ecf8-4fa5-bcc4-3ddb2a3c56b6"/>
-				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 					<reportElement positionType="Float" x="0" y="16" width="482" height="30" forecolor="#000000" uuid="d7e78f5c-91f7-4602-ae8a-39f49cb9c897">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -2481,7 +2481,7 @@ $F{beneficiaryaccount.IBAN}+"\n"+
 							</datasetParameter>
 						</datasetRun>
 						<jr:listContents height="23" width="479">
-							<textField isStretchWithOverflow="true" isBlankWhenNull="false">
+							<textField textAdjust="StretchHeight" isBlankWhenNull="false">
 								<reportElement x="0" y="0" width="479" height="20" forecolor="#000000" uuid="8acf9087-2288-4915-9b07-fea408ae4dde"/>
 								<box>
 									<pen lineColor="#969696"/>
@@ -2506,7 +2506,7 @@ $F{beneficiaryaccount.IBAN}+"\n"+
 				<reportElement positionType="Float" x="0" y="329" width="483" height="60" isRemoveLineWhenBlank="true" uuid="a82374d1-6394-4ef2-a46a-3c8a797eb805">
 <printWhenExpression><![CDATA[Boolean.TRUE.equals($F{document.hasPaymentConditions})]]></printWhenExpression>
 </reportElement>
-				<textField isStretchWithOverflow="true">
+				<textField textAdjust="StretchHeight">
 					<reportElement positionType="Float" x="1" y="0" width="482" height="30" forecolor="#000000" uuid="7d1c6f2d-cd86-41db-9d3a-e3b7adcc07dc">
 						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					</reportElement>
@@ -2556,7 +2556,7 @@ $F{beneficiaryaccount.IBAN}+"\n"+
 							</datasetParameter>
 						</datasetRun>
 						<jr:listContents height="30" width="480">
-							<textField isStretchWithOverflow="true">
+							<textField textAdjust="StretchHeight">
 								<reportElement x="0" y="0" width="480" height="30" uuid="3c11f961-9e3b-444e-aeba-fcd8a7c46714"/>
 								<textElement>
 									<font size="9"/>

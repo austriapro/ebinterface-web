@@ -11,7 +11,7 @@
       <p class="help-block">Wählen Sie eine ebInterface 4.1, 4.2, 4.3, 5.0, 6.0 oder 6.1 Datei von Ihrer Festplatte</p>
 
       <div class="uploadFile">
-        <input class="inputFile" type="file" id="fileInput1" wicket:id="fileInput" onchange="getFileName('fileInput1','uploadText')" />
+        <input class="inputFile" type="file" id="fileInput1" wicket:id="fileInput" />
         <label for="fileInput1"><i class="fas fa-file"></i>&nbsp;durchsuchen</label>
         <p class="upload-label" id="uploadText">Keine Datei ausgewählt</p>
       </div>
@@ -37,7 +37,7 @@
         <h4 class="functionHeader">Schritt 1: UBL-Datei</h4>
         <p class="help-block">W&auml;hlen Sie eine g&uuml;ltige UBL-Datei von Ihrer Festplatte</p>
         <div class="uploadFile">
-          <input class="inputFile" type="file" id="ublToEbiInput" wicket:id="ublToEbiInput" onchange="getFileName('ublToEbiInput','ublToEbiSelectedFile')"/>
+          <input class="inputFile" type="file" id="ublToEbiInput" wicket:id="ublToEbiInput" />
           <label for="ublToEbiInput"><i class="fas fa-file"></i>&nbsp;durchsuchen</label>
           <p class="upload-label" id="ublToEbiSelectedFile">Keine Datei ausgewählt</p>
         </div>
@@ -62,7 +62,7 @@
         <h4 class="functionHeader">Schritt 1: ebInterface-Datei</h4>
         <p class="help-block">W&auml;hlen Sie eine g&uuml;ltige ebInterface-Datei von Ihrer Festplatte</p>
         <div class="uploadFile">
-          <input class="inputFile" type="file" id="ebiToUblInput" wicket:id="ebiToUblInput" onchange="getFileName('ebiToUblInput','ebiToUblSelectedFile')"/>
+          <input class="inputFile" type="file" id="ebiToUblInput" wicket:id="ebiToUblInput" />
           <label for="ebiToUblInput"><i class="fas fa-file"></i>&nbsp;durchsuchen</label>
           <p class="upload-label" id="ebiToUblSelectedFile">Keine Datei ausgewählt</p>
         </div>
@@ -83,7 +83,7 @@
         <h4 class="functionHeader">Schritt 1: XRechnung-Datei</h4>
         <p class="help-block">W&auml;hlen Sie eine g&uuml;ltige XRechnung-Datei von Ihrer Festplatte</p>
         <div class="uploadFile">
-          <input class="inputFile" type="file" id="xRechnungToEbiInput" wicket:id="xRechnungToEbiInput" onchange="getFileName('xRechnungToEbiInput','xRechnungToEbiSelectedFile')"/>
+          <input class="inputFile" type="file" id="xRechnungToEbiInput" wicket:id="xRechnungToEbiInput" />
           <label for="xRechnungToEbiInput"><i class="fas fa-file"></i>&nbsp;durchsuchen</label>
           <p class="upload-label" id="xRechnungToEbiSelectedFile">Keine Datei ausgewählt</p>
         </div>
@@ -108,7 +108,7 @@
         <h4 class="functionHeader">Schritt 1: ebInterface-Datei</h4>
         <p class="help-block">W&auml;hlen Sie eine g&uuml;ltige ebInterface-Datei von Ihrer Festplatte</p>
         <div class="uploadFile">
-          <input class="inputFile" type="file" id="ebiToXRechnungInput" wicket:id="ebiToXRechnungInput" onchange="getFileName('ebiToXRechnungInput','ebiToXRechnungSelectedFile')"/>
+          <input class="inputFile" type="file" id="ebiToXRechnungInput" wicket:id="ebiToXRechnungInput" />
           <label for="ebiToXRechnungInput"><i class="fas fa-file"></i>&nbsp;durchsuchen</label>
           <p class="upload-label" id="ebiToXRechnungSelectedFile">Keine Datei ausgewählt</p>
         </div>
@@ -123,7 +123,7 @@
     <hr class="section-line my-5"/>
     
     <!-- footer -->
-    <div style="text-align: center;" class="mb-5">
+    <div class="text-center mb-5">
       Code lizensiert unter 
       <a href="https://github.com/austriapro/ebinterface-web/blob/master/LICENSE">The MIT License (MIT)</a>.
       F&uuml;r Kommentare, Bug Reports oder den Zugriff auf den Sourcecode besuchen Sie bitte die <a href="https://github.com/austriapro/ebinterface-web" target="_blank">Projekthomepage</a>. <br/><br/>

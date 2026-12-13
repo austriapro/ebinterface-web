@@ -6,6 +6,8 @@ import java.nio.charset.StandardCharsets;
 
 import org.apache.wicket.Page;
 import org.apache.wicket.RuntimeConfigurationType;
+import org.apache.wicket.core.request.handler.RenderPageRequestHandler;
+import org.apache.wicket.csp.CSPDirective;
 import org.apache.wicket.protocol.http.WebApplication;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
@@ -15,7 +17,9 @@ import com.helger.base.exception.InitializationException;
 import com.helger.base.string.StringHelper;
 
 import at.ebinterface.validation.validator.EbInterfaceValidator;
+import at.ebinterface.validation.web.pages.BasePage;
 import at.ebinterface.validation.web.pages.LabsPage;
+import at.ebinterface.validation.web.pages.PrintViewPage;
 import at.ebinterface.validation.web.pages.ServicePage;
 import at.ebinterface.validation.web.pages.StartPage;
 import net.sf.jasperreports.engine.JasperCompileManager;
@@ -40,6 +44,11 @@ public class ValidationApplication extends WebApplication
   private static final Logger LOG = LoggerFactory.getLogger (ValidationApplication.class.getName ());
 
   private static final String APP_PATH;
+
+  /**
+   * The favicon used in BasePage.html.
+   */
+  private static final String FAVICON_URL = "https://www.wko.at/favicon.ico";
 
   static
   {
@@ -98,6 +107,21 @@ public class ValidationApplication extends WebApplication
   protected void init ()
   {
     super.init ();
+
+    // Wicket uses a strict Content Security Policy by default, that only allows scripts and
+    // stylesheets with a nonce and fonts and images from this application. The external scripts
+    // and stylesheets of BasePage get the nonce from Wicket, but the web fonts referenced by the
+    // Font Awesome stylesheet and the favicon must be allowed explicitly.
+    getCspSettings ().blocking ()
+                     .add (CSPDirective.FONT_SRC, BasePage.FONTAWESOME_CDN_PATH)
+                     .add (CSPDirective.IMG_SRC, FAVICON_URL);
+
+    // The print view shows the HTML created by the ebInterface visualisation XSLTs, which use
+    // inline styles and other external resources and contain no scripts of this application.
+    // Therefore it is excluded from the Content Security Policy. The filter is otherwise identical
+    // to the Wicket default.
+    getCspSettings ().setProtectedFilter (aHandler -> aHandler instanceof final RenderPageRequestHandler aPageHandler &&
+                                                      !PrintViewPage.class.equals (aPageHandler.getPageClass ()));
 
     // The application cannot render PDFs without the reports, so it must not start without them
     setMetaData (Constants.METADATAKEY_EBINTERFACE_JRTEMPLATE, _compileReport ("reports/ebInterface.jrxml"));
