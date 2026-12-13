@@ -1,3 +1,10 @@
+<!--
+
+    The MIT License (MIT)
+
+    Copyright (c) 2015-2026 AUSTRIAPRO
+
+-->
 <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:dsig="http://www.w3.org/2000/09/xmldsig#" xmlns:tns="http://reference.e-government.gv.at/namespace/verificationservice/20120922#" attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://reference.e-government.gv.at/namespace/verificationservice/20120922#">
 <xsd:import namespace="http://www.w3.org/XML/1998/namespace" schemaLocation="xml.xsd"/>
 <xsd:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="dsig.xsd"/>

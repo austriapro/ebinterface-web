@@ -1,4 +1,10 @@
 #!/bin/sh
+#
+# The MIT License (MIT)
+#
+# Copyright (c) 2015-2026 AUSTRIAPRO
+#
+
 
 mvn clean package -DskipTests=true
 docker build --pull -t ebinterface/validator-web .

@@ -16,9 +16,11 @@ import org.junit.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.base.exception.InitializationException;
 import com.helger.base.string.StringHelper;
 import com.helger.ebinterface.EEbInterfaceVersion;
 
+import at.ebinterface.validation.rtr.VerificationServiceInvoker;
 import at.ebinterface.validation.validator.EbInterfaceValidator;
 import at.ebinterface.validation.validator.ValidationResult;
 
@@ -42,13 +44,11 @@ public class EbInterfaceValidatorTest
       LOG.debug ("Setting key store reference to {}", url.getPath ());
       System.setProperty ("javax.net.ssl.trustStore", url.getPath ());
       System.setProperty ("javax.net.ssl.trustStorePassword", "");
-
     }
     catch (final Exception e1)
     {
-      throw new RuntimeException ("Error while reading SSL Keystore. Unable to proceed.", e1);
+      throw new InitializationException ("Error while reading SSL Keystore. Unable to proceed.", e1);
     }
-
   }
 
   /**
@@ -60,14 +60,11 @@ public class EbInterfaceValidatorTest
   @Test
   public void test4p3SchemaValidator () throws IOException
   {
-
     // Valid schema
     InputStream input = this.getClass ().getResourceAsStream ("/ebinterface/4p3/ebInterface_4p3_sample.xml");
-    byte [] uploadedData = null;
-
     assertNotNull (input);
     // Step 1 - validate against the schema
-    uploadedData = IOUtils.toByteArray (input);
+    byte [] uploadedData = IOUtils.toByteArray (input);
     EbInterfaceValidator validator = new EbInterfaceValidator ();
     ValidationResult result = validator.validateXMLInstanceAgainstSchema (uploadedData);
     assertTrue (StringHelper.isEmpty (result.getSchemaValidationErrorMessage ()));
@@ -78,7 +75,6 @@ public class EbInterfaceValidatorTest
     validator = new EbInterfaceValidator ();
     result = validator.validateXMLInstanceAgainstSchema (uploadedData);
     assertFalse (StringHelper.isEmpty (result.getSchemaValidationErrorMessage ()));
-
   }
 
   /**
@@ -90,14 +86,11 @@ public class EbInterfaceValidatorTest
   @Test
   public void test4p2SchemaValidator () throws IOException
   {
-
     // Valid schema
     InputStream input = this.getClass ().getResourceAsStream ("/ebinterface/4p2/ebInterface_4p2_sample.xml");
-    byte [] uploadedData = null;
-
     assertNotNull (input);
     // Step 1 - validate against the schema
-    uploadedData = IOUtils.toByteArray (input);
+    byte [] uploadedData = IOUtils.toByteArray (input);
     EbInterfaceValidator validator = new EbInterfaceValidator ();
     ValidationResult result = validator.validateXMLInstanceAgainstSchema (uploadedData);
     assertTrue (StringHelper.isEmpty (result.getSchemaValidationErrorMessage ()));
@@ -108,7 +101,6 @@ public class EbInterfaceValidatorTest
     validator = new EbInterfaceValidator ();
     result = validator.validateXMLInstanceAgainstSchema (uploadedData);
     assertFalse (StringHelper.isEmpty (result.getSchemaValidationErrorMessage ()));
-
   }
 
   /**
@@ -120,14 +112,11 @@ public class EbInterfaceValidatorTest
   @Test
   public void test4p1SchemaValidator () throws IOException
   {
-
     // Valid schema
     InputStream input = this.getClass ().getResourceAsStream ("/ebinterface/4p1/ebInterface_4p1_sample.xml");
-    byte [] uploadedData = null;
-
     assertNotNull (input);
     // Step 1 - validate against the schema
-    uploadedData = IOUtils.toByteArray (input);
+    byte [] uploadedData = IOUtils.toByteArray (input);
     EbInterfaceValidator validator = new EbInterfaceValidator ();
     ValidationResult result = validator.validateXMLInstanceAgainstSchema (uploadedData);
     assertTrue (StringHelper.isEmpty (result.getSchemaValidationErrorMessage ()));
@@ -138,7 +127,6 @@ public class EbInterfaceValidatorTest
     validator = new EbInterfaceValidator ();
     result = validator.validateXMLInstanceAgainstSchema (uploadedData);
     assertFalse (StringHelper.isEmpty (result.getSchemaValidationErrorMessage ()));
-
   }
 
   /**
@@ -150,14 +138,11 @@ public class EbInterfaceValidatorTest
   @Test
   public void test4p0SchemaValidator () throws IOException
   {
-
     // Valid schema
     InputStream input = this.getClass ().getResourceAsStream ("/ebinterface/4p0/testinstance-valid-schema.xml");
-    byte [] uploadedData = null;
-
     assertNotNull (input);
     // Step 1 - validate against the schema
-    uploadedData = IOUtils.toByteArray (input);
+    byte [] uploadedData = IOUtils.toByteArray (input);
     EbInterfaceValidator validator = new EbInterfaceValidator ();
     ValidationResult result = validator.validateXMLInstanceAgainstSchema (uploadedData);
     assertTrue (StringHelper.isEmpty (result.getSchemaValidationErrorMessage ()));
@@ -181,13 +166,11 @@ public class EbInterfaceValidatorTest
     validator = new EbInterfaceValidator ();
     result = validator.validateXMLInstanceAgainstSchema (uploadedData);
     assertFalse (StringHelper.isEmpty (result.getSchemaValidationErrorMessage ()));
-
   }
 
   @Test
   public void test4p0SchemaValidatorWithSignedSamples () throws IOException
   {
-
     InputStream input;
     byte [] uploadedData;
     EbInterfaceValidator validator;
@@ -205,8 +188,16 @@ public class EbInterfaceValidatorTest
     assertTrue (result.getDeterminedEbInterfaceVersion ().isSigned ());
     // Signature is invalid - thus no response
     assertNull (result.getVerifyDocumentResponse ());
-    // Signature validation exception message must be present
-    assertFalse (StringHelper.isEmpty (result.getSignatureValidationExceptionMessage ()));
+    if (VerificationServiceInvoker.isActivated ())
+    {
+      // Signature validation exception message must be present
+      assertFalse (StringHelper.isEmpty (result.getSignatureValidationExceptionMessage ()));
+    }
+    else
+    {
+      // Without rtr.properties the signature is not checked at all
+      assertNull (result.getSignatureValidationExceptionMessage ());
+    }
 
     // Test a correctly signed sample
     // on the Web interface)
@@ -229,7 +220,6 @@ public class EbInterfaceValidatorTest
     // credentials to GitHub
     // and, thus, our CI environment does not have them either
     // assertNotNull(result.getVerifyDocumentResponse());
-
   }
 
   /**
@@ -241,10 +231,8 @@ public class EbInterfaceValidatorTest
   @Test
   public void test3p02SchemaValidator () throws IOException
   {
-
     // Valid schema
     InputStream input = this.getClass ().getResourceAsStream ("/ebinterface/3p02/InvoiceExample1.xml");
-
     assertNotNull (input);
 
     // Step 1 - validate against the schema
@@ -273,7 +261,6 @@ public class EbInterfaceValidatorTest
     assertFalse (StringHelper.isEmpty (result.getSchemaValidationErrorMessage ()));
 
     System.out.println (result);
-
   }
 
   /**
@@ -285,7 +272,6 @@ public class EbInterfaceValidatorTest
   @Test
   public void test3p0SchemaValidator () throws IOException
   {
-
     // Valid schema
     InputStream input = this.getClass ().getResourceAsStream ("/ebinterface/3p0/InvoiceExample1.xml");
 
@@ -341,13 +327,11 @@ public class EbInterfaceValidatorTest
     assertFalse (StringHelper.isEmpty (result.getSchemaValidationErrorMessage ()));
 
     System.out.println (result);
-
   }
 
   @Test
   public void testXXEExploit () throws IOException
   {
-
     final InputStream input = this.getClass ().getResourceAsStream ("/ebinterface/4p0/xxe-exploit.xml");
     Assert.assertNotNull (input);
     final byte [] uploadedData = IOUtils.toByteArray (input);

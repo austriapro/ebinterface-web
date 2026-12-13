@@ -1,3 +1,9 @@
+@REM
+@REM The MIT License (MIT)
+@REM
+@REM Copyright (c) 2015-2026 AUSTRIAPRO
+@REM
+
 @echo off
 
 call mvn clean package -DskipTests=true

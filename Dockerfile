@@ -1,3 +1,9 @@
+#
+# The MIT License (MIT)
+#
+# Copyright (c) 2015-2026 AUSTRIAPRO
+#
+
 FROM tomcat:10.1-jre25-temurin
 
 ENV JAVA_OPTS="$JAVA_OPTS -Djava.security.egd=file:/dev/urandom" 

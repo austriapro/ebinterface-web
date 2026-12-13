@@ -1,6 +1,12 @@
+/*
+ * The MIT License (MIT)
+ *
+ * Copyright (c) 2015-2026 AUSTRIAPRO
+ */
 package at.ebinterface.validation.validator;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.List;
 
 import javax.xml.XMLConstants;
@@ -40,8 +46,8 @@ import at.ebinterface.validation.rtr.generated.VerifyDocumentRequest;
 import at.ebinterface.validation.rtr.generated.VerifyDocumentResponse;
 
 /**
- * This class validates a given ebInterface XML instance against a schematron
- * file (already transformed to .xsl)
+ * This class validates a given ebInterface XML instance against a schematron file (already
+ * transformed to .xsl)
  *
  * @author pl
  */
@@ -82,7 +88,8 @@ public class EbInterfaceValidator
 
     // The secure factory also secures the validators created from the schemas
     final SchemaFactory factory = SecureSchemaFactory.newInstance (XMLConstants.W3C_XML_SCHEMA_NS_URI);
-    // The ebInterface schemas reference each other within the classpath - only these local resources
+    // The ebInterface schemas reference each other within the classpath - only these local
+    // resources
     // may be resolved, remote ones stay blocked
     factory.setResourceResolver (new SimpleLSResourceResolver ());
 
@@ -150,35 +157,16 @@ public class EbInterfaceValidator
       final EEbInterfaceVersion v = version.getVersion ();
       switch (v)
       {
-        case V30:
-          SCHEMA_30.newValidator ().validate (saxSource);
-          break;
-        case V302:
-          SCHEMA_302.newValidator ().validate (saxSource);
-          break;
-        case V40:
-          SCHEMA_40.newValidator ().validate (saxSource);
-          break;
-        case V41:
-          SCHEMA_41.newValidator ().validate (saxSource);
-          break;
-        case V42:
-          SCHEMA_42.newValidator ().validate (saxSource);
-          break;
-        case V43:
-          SCHEMA_43.newValidator ().validate (saxSource);
-          break;
-        case V50:
-          SCHEMA_50.newValidator ().validate (saxSource);
-          break;
-        case V60:
-          SCHEMA_60.newValidator ().validate (saxSource);
-          break;
-        case V61:
-          SCHEMA_61.newValidator ().validate (saxSource);
-          break;
-        default:
-          throw new IllegalStateException ("Unsupported version " + v);
+        case V30 -> SCHEMA_30.newValidator ().validate (saxSource);
+        case V302 -> SCHEMA_302.newValidator ().validate (saxSource);
+        case V40 -> SCHEMA_40.newValidator ().validate (saxSource);
+        case V41 -> SCHEMA_41.newValidator ().validate (saxSource);
+        case V42 -> SCHEMA_42.newValidator ().validate (saxSource);
+        case V43 -> SCHEMA_43.newValidator ().validate (saxSource);
+        case V50 -> SCHEMA_50.newValidator ().validate (saxSource);
+        case V60 -> SCHEMA_60.newValidator ().validate (saxSource);
+        case V61 -> SCHEMA_61.newValidator ().validate (saxSource);
+        default -> throw new IllegalStateException ("Unsupported version " + v);
       }
     }
     catch (final SAXException e)
@@ -187,7 +175,7 @@ public class EbInterfaceValidator
     }
     catch (final IOException e)
     {
-      throw new RuntimeException (e);
+      throw new UncheckedIOException (e);
     }
 
     // Step 3 - in case the document is signed, check the signature as well
@@ -231,6 +219,10 @@ public class EbInterfaceValidator
   /**
    * Apply the correct stylesheet and transform the input
    *
+   * @param uploadedData
+   *        uploaded data
+   * @param version
+   *        ebInterface version
    * @return the string representation
    */
   public String transformInput (final byte [] uploadedData, final EEbInterfaceVersion version)
