@@ -16,11 +16,10 @@ import org.slf4j.LoggerFactory;
 import com.helger.base.io.stream.StreamHelper;
 import com.helger.base.string.StringHelper;
 
-import at.austriapro.rendering.BaseRenderer;
 import at.ebinterface.validation.validator.EbInterfaceValidator;
 import at.ebinterface.validation.validator.ValidationResult;
 import at.ebinterface.validation.web.Constants;
-import net.sf.jasperreports.engine.JasperReport;
+import at.ebinterface.validation.web.EbInterfacePdfRenderer;
 
 /**
  * The input form class
@@ -136,14 +135,9 @@ final class ServiceForm extends Form <Object>
         }
         break;
       case VISUALIZATION_PDF:
-        final BaseRenderer renderer = new BaseRenderer ();
-
         try
         {
-          LOG.debug ("Load ebInterface JasperReport template from application context.");
-          final JasperReport jrReport = Application.get ().getMetaData (Constants.METADATAKEY_EBINTERFACE_JRTEMPLATE);
-          LOG.debug ("Rendering PDF from ebInterface file.");
-          final byte [] pdf = renderer.renderReport (jrReport, uploadedData, null);
+          final byte [] pdf = EbInterfacePdfRenderer.renderPdf (uploadedData);
           // Redirect to the ebInterface result page
           setResponsePage (new ServicePage (validationResult, pdf));
         }

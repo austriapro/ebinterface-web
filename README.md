@@ -7,7 +7,7 @@ Furthermore, XML instances may be converted to human-readable HTML representatio
 
 The validation includes XML Schema conformance, conformance to predefined Schematron rules and the validation of digital signatures. For the validation of digital signatures the Web Service of [Rundfunk & Telekom Regulierungs-GmbH](http://www.rtr.at) [https://pruefung.signatur.rtr.at/](https://pruefung.signatur.rtr.at/) is used.
 
-The visualization service allows to generate HTML output based on XSLT stylesheets. In addition PDF files may be generated, using the components from [ebinterface-rendering](https://github.com/austriapro/ebinterface-rendering).
+The visualization service allows to generate HTML output based on XSLT stylesheets. In addition PDF files may be generated, using the components from [ebinterface-rendering](https://github.com/austriapro/ebinterface-rendering). For PDF output, documents of all ebInterface versions are first upgraded to ebInterface 6.1 with the upgrader of [ph-ebinterface](https://github.com/phax/ph-ebinterface) and rendered with a report tailored to 6.1; documents that cannot be upgraded are rendered with the generic report.
 
 Furthermore, ebInterface Web allows to transform a given ebInterface XML instance to other document formats, using the document mappings provided in [ebinterface-mappings](https://github.com/austriapro/ebinterface-mappings)
 

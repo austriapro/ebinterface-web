@@ -77,6 +77,19 @@ public class ValidationApplication extends WebApplication
       LOG.error ("Could not load ebInterface PDF template!", ex);
     }
 
+    try
+    {
+      LOG.info ("Compiling JasperReport template for ebInterface 6.1");
+      final JasperDesign jrDesign = JRXmlLoader.load (this.getClass ().getClassLoader ().getResourceAsStream ("reports/ebInterface_6p1.jrxml"));
+      final JasperReport jrReport = JasperCompileManager.compileReport (jrDesign);
+      setMetaData (Constants.METADATAKEY_EBINTERFACE_61_JRTEMPLATE, jrReport);
+      LOG.info ("JasperReport template for ebInterface 6.1 is now stored in application context.");
+    }
+    catch (final Exception ex)
+    {
+      LOG.error ("Could not load ebInterface 6.1 PDF template!", ex);
+    }
+
     LOG.info ("Initializing XML schema validator for ebInterface");
     final EbInterfaceValidator validator = new EbInterfaceValidator ();
     setMetaData (Constants.METADATAKEY_EBINTERFACE_XMLSCHEMAVALIDATOR, validator);

@@ -54,13 +54,12 @@ import at.austriapro.ebinterface.ubl.from.invoice.InvoiceToEbInterface43Converte
 import at.austriapro.ebinterface.ubl.from.invoice.InvoiceToEbInterface50Converter;
 import at.austriapro.ebinterface.ubl.from.invoice.InvoiceToEbInterface60Converter;
 import at.austriapro.ebinterface.ubl.from.invoice.InvoiceToEbInterface61Converter;
-import at.austriapro.rendering.BaseRenderer;
 import at.ebinterface.validation.validator.EbInterfaceValidator;
 import at.ebinterface.validation.validator.ValidationResult;
 import at.ebinterface.validation.web.Constants;
+import at.ebinterface.validation.web.EbInterfacePdfRenderer;
 import at.ebinterface.validation.web.components.AbstractChoiceRenderer;
 import at.ebinterface.validation.web.pages.convert.result.ResultPageUblToEbi;
-import net.sf.jasperreports.engine.JasperReport;
 import oasis.names.specification.ubl.schema.xsd.creditnote_21.CreditNoteType;
 import oasis.names.specification.ubl.schema.xsd.invoice_21.InvoiceType;
 
@@ -348,15 +347,9 @@ public final class UblToEbiForm extends Form <Object>
         return;
       }
 
-      final BaseRenderer renderer = new BaseRenderer ();
       try
       {
-        LOGGER.debug ("Load ebInterface JasperReport template from application context.");
-        final JasperReport jrReport = Application.get ().getMetaData (Constants.METADATAKEY_EBINTERFACE_JRTEMPLATE);
-
-        LOGGER.debug ("Rendering PDF.");
-
-        pdf = renderer.renderReport (jrReport, ebInterface, null);
+        pdf = EbInterfacePdfRenderer.renderPdf (ebInterface);
       }
       catch (final Exception ex)
       {
