@@ -2,24 +2,25 @@ package at.ebinterface.validation.web.pages.convert.result;
 
 import java.io.IOException;
 import java.io.OutputStream;
+import java.util.List;
 
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.WebPage;
-import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.link.Link;
 import org.apache.wicket.markup.html.panel.Panel;
-import org.apache.wicket.model.Model;
 import org.apache.wicket.request.handler.resource.ResourceStreamRequestHandler;
 import org.apache.wicket.util.resource.AbstractResourceStreamWriter;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import com.helger.base.string.StringHelper;
+import at.ebinterface.validation.web.panels.ConversionError;
+import at.ebinterface.validation.web.panels.ConversionErrorPanel;
 
 public final class ResultPanelEbiToXRechnung extends Panel
 {
   public ResultPanelEbiToXRechnung (final String id,
                                     final byte [] xml,
-                                    final String sErrorLog,
+                                    @NonNull final List <ConversionError> aConversionErrors,
                                     @Nullable final Class <? extends WebPage> returnPage)
   {
     super (id);
@@ -31,13 +32,12 @@ public final class ResultPanelEbiToXRechnung extends Panel
     final WebMarkupContainer mappingLogErrorContainer = new WebMarkupContainer ("mappingLogError");
     add (mappingLogErrorContainer);
 
-    if (StringHelper.isNotEmpty (sErrorLog))
+    if (!aConversionErrors.isEmpty ())
     {
       mappingLogSuccessContainer.setVisible (false);
       mappingLogErrorContainer.setVisible (true);
 
-      final Label slog = new Label ("logErrorPanel", Model.of (sErrorLog.trim ()));
-      mappingLogErrorContainer.add (slog.setEscapeModelStrings (false));
+      mappingLogErrorContainer.add (new ConversionErrorPanel ("logErrorPanel", aConversionErrors));
     }
     else
     {

@@ -10,7 +10,6 @@ import org.apache.wicket.markup.html.form.SubmitLink;
 import org.apache.wicket.markup.html.form.upload.FileUpload;
 import org.apache.wicket.markup.html.form.upload.FileUploadField;
 import org.apache.wicket.markup.html.panel.FeedbackPanel;
-import org.apache.wicket.util.string.Strings;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -53,6 +52,7 @@ import at.ebinterface.validation.exception.NamespaceUnknownException;
 import at.ebinterface.validation.parser.CustomParser;
 import at.ebinterface.validation.web.Constants;
 import at.ebinterface.validation.web.pages.convert.result.ResultPageEbiToXRechnung;
+import at.ebinterface.validation.web.panels.ConversionError;
 import jakarta.xml.bind.ValidationEventHandler;
 import oasis.names.specification.ubl.schema.xsd.invoice_21.InvoiceType;
 
@@ -257,15 +257,11 @@ public final class EbiToXRechnungForm extends Form <Object>
         throw new IllegalStateException ("This ebInterface version is unknown: " + eVersion);
     }
 
-    final StringBuilder aErrorLog = new StringBuilder ();
+    ICommonsList <ConversionError> aConversionErrors = new CommonsArrayList <> ();
     final byte [] aUBLXML;
     if (aConvertErrorList.containsAtLeastOneError ())
     {
-      aErrorLog.append ("<b>Bei der ebInterface-XRechnung-Konvertierung sind folgende Fehler aufgetreten:</b><br/>");
-      for (final IError error : aConvertErrorList.getAllErrors ())
-      {
-        aErrorLog.append (Strings.escapeMarkup (error.getErrorFieldName ())).append (":<br/>").append (Strings.escapeMarkup (error.getErrorText (aDisplayLocale))).append ("<br/><br/>");
-      }
+      aConversionErrors = ConversionError.createList (aConvertErrorList.getAllErrors (), aDisplayLocale);
       aUBLXML = null;
     }
     else
@@ -277,7 +273,7 @@ public final class EbiToXRechnungForm extends Form <Object>
     }
 
     // Redirect
-    setResponsePage (new ResultPageEbiToXRechnung (aUBLXML, aErrorLog.toString (), m_aReturnPage));
+    setResponsePage (new ResultPageEbiToXRechnung (aUBLXML, aConversionErrors, m_aReturnPage));
   }
 
   /**

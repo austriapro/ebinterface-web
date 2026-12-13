@@ -10,7 +10,6 @@ import org.apache.wicket.markup.html.form.SubmitLink;
 import org.apache.wicket.markup.html.form.upload.FileUpload;
 import org.apache.wicket.markup.html.form.upload.FileUploadField;
 import org.apache.wicket.markup.html.panel.FeedbackPanel;
-import org.apache.wicket.util.string.Strings;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -53,6 +52,7 @@ import at.ebinterface.validation.exception.NamespaceUnknownException;
 import at.ebinterface.validation.parser.CustomParser;
 import at.ebinterface.validation.web.Constants;
 import at.ebinterface.validation.web.pages.convert.result.ResultPageEbiToUbl;
+import at.ebinterface.validation.web.panels.ConversionError;
 import jakarta.xml.bind.ValidationEventHandler;
 import oasis.names.specification.ubl.schema.xsd.invoice_21.InvoiceType;
 
@@ -244,15 +244,11 @@ public final class EbiToUblForm extends Form <Object>
     // Check if the result is okay or not
     final IErrorList aUBLErrorList = UBL21Marshaller.invoice ().validate (aUBLInvoice);
 
-    final StringBuilder aErrorLog = new StringBuilder ();
+    ICommonsList <ConversionError> aConversionErrors = new CommonsArrayList <> ();
     final byte [] aUBLXML;
     if (aUBLErrorList.containsAtLeastOneError ())
     {
-      aErrorLog.append ("<b>Bei der ebInterface-UBL-Konvertierung sind folgende Fehler aufgetreten:</b><br/>");
-      for (final IError error : aUBLErrorList.getAllErrors ())
-      {
-        aErrorLog.append (Strings.escapeMarkup (error.getErrorFieldName ())).append (":<br/>").append (Strings.escapeMarkup (error.getErrorText (aDisplayLocale))).append ("<br/><br/>");
-      }
+      aConversionErrors = ConversionError.createList (aUBLErrorList.getAllErrors (), aDisplayLocale);
       aUBLXML = null;
     }
     else
@@ -264,7 +260,7 @@ public final class EbiToUblForm extends Form <Object>
     }
 
     // Redirect
-    setResponsePage (new ResultPageEbiToUbl (aUBLXML, aErrorLog.toString (), m_aReturnPage));
+    setResponsePage (new ResultPageEbiToUbl (aUBLXML, aConversionErrors, m_aReturnPage));
   }
 
   /**

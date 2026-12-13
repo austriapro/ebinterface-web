@@ -14,7 +14,6 @@ import org.apache.wicket.markup.html.form.upload.FileUploadField;
 import org.apache.wicket.markup.html.panel.FeedbackPanel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.ResourceModel;
-import org.apache.wicket.util.string.Strings;
 import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -60,6 +59,7 @@ import at.ebinterface.validation.web.Constants;
 import at.ebinterface.validation.web.EbInterfacePdfRenderer;
 import at.ebinterface.validation.web.components.AbstractChoiceRenderer;
 import at.ebinterface.validation.web.pages.convert.result.ResultPageUblToEbi;
+import at.ebinterface.validation.web.panels.ConversionError;
 import oasis.names.specification.ubl.schema.xsd.creditnote_21.CreditNoteType;
 import oasis.names.specification.ubl.schema.xsd.invoice_21.InvoiceType;
 
@@ -319,7 +319,7 @@ public final class UblToEbiForm extends Form <Object>
         throw new IllegalStateException ("This ebInterface version is unknown: " + eVersion);
     }
 
-    final StringBuilder sbLog = new StringBuilder ();
+    ICommonsList <ConversionError> aConversionErrors = new CommonsArrayList <> ();
 
     final ValidationResult validationResult;
     byte [] pdf = null;
@@ -328,11 +328,7 @@ public final class UblToEbiForm extends Form <Object>
       validationResult = new ValidationResult ();
       validationResult.setSchemaValidationErrorMessage ("Die Schemavalidierung konnte nicht durchgeführt werden.");
 
-      sbLog.append ("<b>Bei der UBL-ebInterface-Konvertierung sind folgende Fehler aufgetreten:</b><br/>");
-      for (final IError error : aErrorList.getAllErrors ())
-      {
-        sbLog.append (Strings.escapeMarkup (error.getErrorFieldName ())).append (":<br/>").append (Strings.escapeMarkup (error.getErrorText (aDisplayLocale))).append ("<br/><br/>");
-      }
+      aConversionErrors = ConversionError.createList (aErrorList.getAllErrors (), aDisplayLocale);
     }
     else
     {
@@ -360,7 +356,7 @@ public final class UblToEbiForm extends Form <Object>
     }
 
     // Redirect
-    setResponsePage (new ResultPageUblToEbi (pdf, ebInterface, sbLog.toString (), m_aReturnPage));
+    setResponsePage (new ResultPageUblToEbi (pdf, ebInterface, aConversionErrors, m_aReturnPage));
   }
 
   /**

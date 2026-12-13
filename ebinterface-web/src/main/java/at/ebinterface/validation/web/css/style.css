@@ -136,3 +136,16 @@ html, body {
   color: grey;
   margin-top: 15px;
 }
+
+.conversion-error-group {
+  margin-bottom: 15px;
+}
+
+.conversion-error-path {
+  display: block;
+  word-break: break-all;
+}
+
+.conversion-error-messages {
+  margin-bottom: 0;
+}
