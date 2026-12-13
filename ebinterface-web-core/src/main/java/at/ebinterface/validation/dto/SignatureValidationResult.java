@@ -1,3 +1,8 @@
+/*
+ * The MIT License (MIT)
+ *
+ * Copyright (c) 2015-2026 AUSTRIAPRO
+ */
 package at.ebinterface.validation.dto;
 
 import java.io.Serializable;

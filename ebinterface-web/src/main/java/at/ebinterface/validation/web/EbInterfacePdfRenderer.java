@@ -9,6 +9,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.w3c.dom.Document;
 
+import com.helger.annotation.concurrent.Immutable;
 import com.helger.diagnostics.error.IError;
 import com.helger.ebinterface.EbInterface61Marshaller;
 import com.helger.ebinterface.upgrade.EbInterfaceUpgradeResult;
@@ -23,6 +24,7 @@ import net.sf.jasperreports.engine.JasperReport;
  * 6.1 first and rendered with the report tailored to 6.1. If the upgrade fails, the original
  * document is rendered with the generic report that handles all versions.
  */
+@Immutable
 public final class EbInterfacePdfRenderer
 {
   private static final Logger LOGGER = LoggerFactory.getLogger (EbInterfacePdfRenderer.class);
@@ -37,7 +39,7 @@ public final class EbInterfacePdfRenderer
    *        The ebInterface document of any version. May not be <code>null</code>.
    * @return The ebInterface 6.1 document or <code>null</code> if the upgrade failed.
    */
-  public static byte [] upgradeEbiTo61 (final byte [] aXML)
+  public static byte @Nullable [] upgradeEbiTo61 (final byte @NonNull [] aXML)
   {
     // Read as XML
     final Document aDoc = DOMReader.readXMLDOM (aXML);
@@ -73,31 +75,26 @@ public final class EbInterfacePdfRenderer
    * @param aGenericReport
    *        The generic report for all ebInterface versions. May not be <code>null</code>.
    * @param aReport61
-   *        The report tailored to ebInterface 6.1. May be <code>null</code>, in which case the
-   *        generic report is always used.
+   *        The report tailored to ebInterface 6.1. May not be <code>null</code>.
    * @param aXML
    *        The ebInterface document of any version. May not be <code>null</code>.
    * @return The PDF bytes.
    * @throws Exception
    *         If rendering fails
    */
-  public static byte [] renderPdf (@NonNull final JasperReport aGenericReport,
-                                   @Nullable final JasperReport aReport61,
-                                   final byte [] aXML) throws Exception
+  public static byte @NonNull [] renderPdf (@NonNull final JasperReport aGenericReport,
+                                            @NonNull final JasperReport aReport61,
+                                            final byte @NonNull [] aXML) throws Exception
   {
     final BaseRenderer aRenderer = new BaseRenderer ();
-    if (aReport61 != null)
+    final byte [] aXML61 = upgradeEbiTo61 (aXML);
+    if (aXML61 != null)
     {
-      final byte [] aXML61 = upgradeEbiTo61 (aXML);
-      if (aXML61 != null)
-      {
-        LOGGER.debug ("Rendering PDF from the ebInterface document upgraded to 6.1");
-        return aRenderer.renderReport (aReport61, aXML61, null);
-      }
+      LOGGER.debug ("Rendering PDF from the ebInterface document upgraded to 6.1");
+      return aRenderer.renderReport (aReport61, aXML61, null);
     }
-    else
-      LOGGER.warn ("The ebInterface 6.1 report is not available");
 
+    // The document cannot be upgraded (e.g. schema-invalid or older than 3.0)
     LOGGER.debug ("Rendering PDF from the original ebInterface document with the generic report");
     return aRenderer.renderReport (aGenericReport, aXML, null);
   }
@@ -111,7 +108,7 @@ public final class EbInterfacePdfRenderer
    * @throws Exception
    *         If rendering fails
    */
-  public static byte [] renderPdf (final byte [] aXML) throws Exception
+  public static byte @NonNull [] renderPdf (final byte @NonNull [] aXML) throws Exception
   {
     final Application aApp = Application.get ();
     return renderPdf (aApp.getMetaData (Constants.METADATAKEY_EBINTERFACE_JRTEMPLATE),
