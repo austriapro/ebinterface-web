@@ -20,8 +20,7 @@ The validation contains two main artifacts
 
 *ebinterface-web* is based on several projects.
 
- * [ebinterface-mappings](https://github.com/austriapro/ebinterface-mappings): PDF rendering
- * [ebinterface-rendering](https://github.com/austriapro/ebinterface-rendering): mappings in general (e. g. ebInterface -> ZUGFeRD mapping)
+ * [ebinterface-rendering](https://github.com/austriapro/ebinterface-rendering): PDF rendering
  * [ebinterface-ubl-mapping](https://github.com/austriapro/ebinterface-ubl-mapping): UBL <-> ebInterface mapping
  * [ebinterface-xrechnung-mapping](https://github.com/austriapro/ebinterface-xrechnung-mapping): XRechnung <-> ebInterface mapping
 

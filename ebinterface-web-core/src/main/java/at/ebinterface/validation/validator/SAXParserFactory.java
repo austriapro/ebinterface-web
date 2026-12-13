@@ -3,6 +3,7 @@ package at.ebinterface.validation.validator;
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.parsers.SAXParser;
 
+import org.apache.commons.xml.secure.SecureSAXParserFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.xml.sax.SAXException;
@@ -15,35 +16,19 @@ public class SAXParserFactory
   private static final Logger LOG = LoggerFactory.getLogger (SAXParserFactory.class);
 
   /**
-   * SAX-Parser factory
-   */
-  private static final javax.xml.parsers.SAXParserFactory saxParserFactory;
-
-  static
-  {
-    // Get a SAXParser factory and avoid potential XXE
-    saxParserFactory = javax.xml.parsers.SAXParserFactory.newInstance ();
-
-    try
-    {
-      saxParserFactory.setFeature ("http://xml.org/sax/features/external-general-entities", false);
-      saxParserFactory.setFeature ("http://xml.org/sax/features/external-parameter-entities", false);
-      saxParserFactory.setFeature ("http://apache.org/xml/features/disallow-doctype-decl", true);
-    }
-    catch (final Exception e)
-    {
-      throw new RuntimeException (e);
-    }
-  }
-
-  /**
    * Creates a new SAXParser instance
    */
   public static SAXParser newInstance ()
   {
     try
     {
-      return saxParserFactory.newSAXParser ();
+      // Never resolves external resources. A new factory is used every time, because the secure
+      // factories are not thread-safe.
+      // Name clash with this class - therefore the JAXP type is fully qualified
+      final javax.xml.parsers.SAXParserFactory aFactory = SecureSAXParserFactory.newInstance ();
+      // DOCTYPEs are not needed at all - reject them instead of only neutralising them
+      aFactory.setFeature ("http://apache.org/xml/features/disallow-doctype-decl", true);
+      return aFactory.newSAXParser ();
     }
     catch (ParserConfigurationException | SAXException e)
     {
