@@ -1,14 +1,17 @@
 package at.ebinterface.validation.web;
 
+import java.io.InputStream;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
 import org.apache.wicket.Page;
 import org.apache.wicket.RuntimeConfigurationType;
 import org.apache.wicket.protocol.http.WebApplication;
+import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.helger.base.exception.InitializationException;
 import com.helger.base.string.StringHelper;
 
 import at.ebinterface.validation.validator.EbInterfaceValidator;
@@ -59,36 +62,46 @@ public class ValidationApplication extends WebApplication
       LOG.debug ("APPLICATION_PATH not set, always returning default homepage");
   }
 
+  /**
+   * Load and compile a JasperReports template from the class path.
+   *
+   * @param sPath
+   *        The class path of the JRXML file. May not be <code>null</code>.
+   * @return The compiled report. Never <code>null</code>.
+   * @throws InitializationException
+   *         If the template cannot be loaded or compiled
+   */
+  @NonNull
+  private static JasperReport _compileReport (@NonNull final String sPath)
+  {
+    LOG.info ("Compiling JasperReport template '" + sPath + "'");
+    try (final InputStream aIS = ValidationApplication.class.getClassLoader ().getResourceAsStream (sPath))
+    {
+      if (aIS == null)
+        throw new InitializationException ("The JasperReport template '" + sPath + "' was not found");
+      final JasperDesign aDesign = JRXmlLoader.load (aIS);
+      final JasperReport ret = JasperCompileManager.compileReport (aDesign);
+      LOG.info ("JasperReport template '" + sPath + "' was compiled successfully");
+      return ret;
+    }
+    catch (final InitializationException ex)
+    {
+      throw ex;
+    }
+    catch (final Exception ex)
+    {
+      throw new InitializationException ("Failed to compile the JasperReport template '" + sPath + "'", ex);
+    }
+  }
+
   @Override
   protected void init ()
   {
     super.init ();
 
-    try
-    {
-      LOG.info ("Compiling JasperReport template for ebInterface");
-      final JasperDesign jrDesign = JRXmlLoader.load (this.getClass ().getClassLoader ().getResourceAsStream ("reports/ebInterface.jrxml"));
-      final JasperReport jrReport = JasperCompileManager.compileReport (jrDesign);
-      setMetaData (Constants.METADATAKEY_EBINTERFACE_JRTEMPLATE, jrReport);
-      LOG.info ("JasperReport template for ebInterface is now stored in application context.");
-    }
-    catch (final Exception ex)
-    {
-      LOG.error ("Could not load ebInterface PDF template!", ex);
-    }
-
-    try
-    {
-      LOG.info ("Compiling JasperReport template for ebInterface 6.1");
-      final JasperDesign jrDesign = JRXmlLoader.load (this.getClass ().getClassLoader ().getResourceAsStream ("reports/ebInterface_6p1.jrxml"));
-      final JasperReport jrReport = JasperCompileManager.compileReport (jrDesign);
-      setMetaData (Constants.METADATAKEY_EBINTERFACE_61_JRTEMPLATE, jrReport);
-      LOG.info ("JasperReport template for ebInterface 6.1 is now stored in application context.");
-    }
-    catch (final Exception ex)
-    {
-      LOG.error ("Could not load ebInterface 6.1 PDF template!", ex);
-    }
+    // The application cannot render PDFs without the reports, so it must not start without them
+    setMetaData (Constants.METADATAKEY_EBINTERFACE_JRTEMPLATE, _compileReport ("reports/ebInterface.jrxml"));
+    setMetaData (Constants.METADATAKEY_EBINTERFACE_61_JRTEMPLATE, _compileReport ("reports/ebInterface_6p1.jrxml"));
 
     LOG.info ("Initializing XML schema validator for ebInterface");
     final EbInterfaceValidator validator = new EbInterfaceValidator ();

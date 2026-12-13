@@ -82,7 +82,8 @@
 			<fieldDescription><![CDATA[InvoiceNumber]]></fieldDescription>
 		</field>
 		<field name="relateddocument.invoicedate" class="java.util.Date">
-			<fieldDescription><![CDATA[InvoiceDate]]></fieldDescription>
+			<!-- 1900-01-01 is the placeholder of EbInterfaceUpgrader for the unknown date of a cancelled ebInterface 4.0 and older document -->
+			<fieldDescription><![CDATA[InvoiceDate[. != '1900-01-01']]]></fieldDescription>
 		</field>
 		<field name="relateddocument.documenttype" class="java.lang.String">
 			<fieldDescription><![CDATA[DocumentType]]></fieldDescription>
@@ -2226,7 +2227,7 @@ $F{beneficiaryaccount.IBAN}+"\n"+
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="8"/>
 								</textElement>
-								<textFieldExpression><![CDATA[$F{relateddocument.invoicedate} == null ? "" : new SimpleDateFormat("dd.MM.yyyy").format($F{relateddocument.invoicedate})]]></textFieldExpression>
+								<textFieldExpression><![CDATA[$F{relateddocument.invoicedate} != null ? new SimpleDateFormat("dd.MM.yyyy").format($F{relateddocument.invoicedate}) : "CancelledOriginalDocument".equals($F{relateddocument.parentname}) ? "unbekannt" : ""]]></textFieldExpression>
 							</textField>
 							<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 								<reportElement key="" x="308" y="0" width="174" height="12" isPrintInFirstWholeBand="true" uuid="b744546c-e745-4714-9e2d-86d82a619c6f">
