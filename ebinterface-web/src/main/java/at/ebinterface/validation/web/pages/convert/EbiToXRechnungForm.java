@@ -153,7 +153,9 @@ public final class EbiToXRechnungForm extends Form <Object>
     if (!POSSIBLE_EBI_VERSIONS.contains (eVersion))
     {
       error ("Es können nur ebInterface-Dateien in den folgenden Versionen konvertiert werden: " +
-             StringImplode.getImplodedMapped (", ", POSSIBLE_EBI_VERSIONS, x -> x.getVersion ().getAsString (false, true)));
+             StringImplode.getImplodedMapped (", ",
+                                              POSSIBLE_EBI_VERSIONS,
+                                              x -> x.getVersion ().getAsString (false, true)));
       onError ();
       return;
     }
@@ -163,34 +165,17 @@ public final class EbiToXRechnungForm extends Form <Object>
     // Parse ebInterface against XSD
     final ErrorList aErrorListEbi = new ErrorList ();
     final ValidationEventHandler aValidationHdl = new WrappedCollectingValidationEventHandler (aErrorListEbi);
-    final Object aParsedInvoice;
-    switch (eVersion)
+    final Object aParsedInvoice = switch (eVersion)
     {
-      case V40:
-        aParsedInvoice = new EbInterface40Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
-        break;
-      case V41:
-        aParsedInvoice = new EbInterface41Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
-        break;
-      case V42:
-        aParsedInvoice = new EbInterface42Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
-        break;
-      case V43:
-        aParsedInvoice = new EbInterface43Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
-        break;
-      case V50:
-        aParsedInvoice = new EbInterface50Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
-        break;
-      case V60:
-        aParsedInvoice = new EbInterface60Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
-        break;
-      case V61:
-        aParsedInvoice = new EbInterface61Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
-        break;
-      default:
-        throw new IllegalStateException ("Internal inconsistency: " + eVersion);
-    }
-
+      case V40 -> new EbInterface40Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
+      case V41 -> new EbInterface41Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
+      case V42 -> new EbInterface42Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
+      case V43 -> new EbInterface43Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
+      case V50 -> new EbInterface50Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
+      case V60 -> new EbInterface60Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
+      case V61 -> new EbInterface61Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
+      default -> throw new IllegalStateException ("Internal inconsistency: " + eVersion);
+    };
     final Locale aDisplayLocale = Constants.DE_AT;
     final Locale aContentLocale = Constants.DE_AT;
 
@@ -203,59 +188,39 @@ public final class EbiToXRechnungForm extends Form <Object>
       return;
     }
 
-    LOGGER.info ("Converting ebInterface " + eVersion.getVersion ().getAsString () + " to XRechnung");
+    final EXRechnungVersion eXRechnungVersion = EXRechnungVersion.V30;
+    LOGGER.info ("Converting ebInterface " +
+                 eVersion.getVersion ().getAsString () +
+                 " to XRechnung " +
+                 eXRechnungVersion);
 
-    final InvoiceType aUBLInvoice;
     final ErrorList aConvertErrorList = new ErrorList ();
-    final EXRechnungVersion eXRechnungVersion = EXRechnungVersion.V22;
     // Convert ebInterface to XRechnung
-    switch (eVersion)
+    final InvoiceType aUBLInvoice = switch (eVersion)
     {
-      case V40:
-        aUBLInvoice = new EbInterface40ToXRechnungUBLConverter (aDisplayLocale,
-                                                                aContentLocale,
-                                                                eXRechnungVersion).convert ((Ebi40InvoiceType) aParsedInvoice,
-                                                                                            aConvertErrorList);
-        break;
-      case V41:
-        aUBLInvoice = new EbInterface41ToXRechnungUBLConverter (aDisplayLocale,
-                                                                aContentLocale,
-                                                                eXRechnungVersion).convert ((Ebi41InvoiceType) aParsedInvoice,
-                                                                                            aConvertErrorList);
-        break;
-      case V42:
-        aUBLInvoice = new EbInterface42ToXRechnungUBLConverter (aDisplayLocale,
-                                                                aContentLocale,
-                                                                eXRechnungVersion).convert ((Ebi42InvoiceType) aParsedInvoice,
-                                                                                            aConvertErrorList);
-        break;
-      case V43:
-        aUBLInvoice = new EbInterface43ToXRechnungUBLConverter (aDisplayLocale,
-                                                                aContentLocale,
-                                                                eXRechnungVersion).convert ((Ebi43InvoiceType) aParsedInvoice,
-                                                                                            aConvertErrorList);
-        break;
-      case V50:
-        aUBLInvoice = new EbInterface50ToXRechnungUBLConverter (aDisplayLocale,
-                                                                aContentLocale,
-                                                                eXRechnungVersion).convert ((Ebi50InvoiceType) aParsedInvoice,
-                                                                                            aConvertErrorList);
-        break;
-      case V60:
-        aUBLInvoice = new EbInterface60ToXRechnungUBLConverter (aDisplayLocale,
-                                                                aContentLocale,
-                                                                eXRechnungVersion).convert ((Ebi60InvoiceType) aParsedInvoice,
-                                                                                            aConvertErrorList);
-        break;
-      case V61:
-        aUBLInvoice = new EbInterface61ToXRechnungUBLConverter (aDisplayLocale,
-                                                                aContentLocale,
-                                                                eXRechnungVersion).convert ((Ebi61InvoiceType) aParsedInvoice,
-                                                                                            aConvertErrorList);
-        break;
-      default:
-        throw new IllegalStateException ("This ebInterface version is unknown: " + eVersion);
-    }
+      case V40 -> new EbInterface40ToXRechnungUBLConverter (aDisplayLocale, aContentLocale, eXRechnungVersion).convert (
+                                                                                                                        (Ebi40InvoiceType) aParsedInvoice,
+                                                                                                                        aConvertErrorList);
+      case V41 -> new EbInterface41ToXRechnungUBLConverter (aDisplayLocale, aContentLocale, eXRechnungVersion).convert (
+                                                                                                                        (Ebi41InvoiceType) aParsedInvoice,
+                                                                                                                        aConvertErrorList);
+      case V42 -> new EbInterface42ToXRechnungUBLConverter (aDisplayLocale, aContentLocale, eXRechnungVersion).convert (
+                                                                                                                        (Ebi42InvoiceType) aParsedInvoice,
+                                                                                                                        aConvertErrorList);
+      case V43 -> new EbInterface43ToXRechnungUBLConverter (aDisplayLocale, aContentLocale, eXRechnungVersion).convert (
+                                                                                                                        (Ebi43InvoiceType) aParsedInvoice,
+                                                                                                                        aConvertErrorList);
+      case V50 -> new EbInterface50ToXRechnungUBLConverter (aDisplayLocale, aContentLocale, eXRechnungVersion).convert (
+                                                                                                                        (Ebi50InvoiceType) aParsedInvoice,
+                                                                                                                        aConvertErrorList);
+      case V60 -> new EbInterface60ToXRechnungUBLConverter (aDisplayLocale, aContentLocale, eXRechnungVersion).convert (
+                                                                                                                        (Ebi60InvoiceType) aParsedInvoice,
+                                                                                                                        aConvertErrorList);
+      case V61 -> new EbInterface61ToXRechnungUBLConverter (aDisplayLocale, aContentLocale, eXRechnungVersion).convert (
+                                                                                                                        (Ebi61InvoiceType) aParsedInvoice,
+                                                                                                                        aConvertErrorList);
+      default -> throw new IllegalStateException ("This ebInterface version is unknown: " + eVersion);
+    };
 
     ICommonsList <ConversionError> aConversionErrors = new CommonsArrayList <> ();
     final byte [] aUBLXML;
