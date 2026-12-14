@@ -48,3 +48,6 @@ To build a docker image and push it to the docker hub, run the following command
 
 - `docker build -t ebinterface/validator-web .`
 - `docker push ebinterface/validator-web:latest`
+
+The image is built from the local WAR file in `ebinterface-web/target`, so run `mvn clean package` first.
+It contains a Docker `HEALTHCHECK` based on `/`, so the container is reported as `healthy` as soon as the web application answers.
