@@ -14,14 +14,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.helger.base.exception.InitializationException;
-import com.helger.base.string.StringHelper;
 
 import at.ebinterface.validation.validator.EbInterfaceValidator;
 import at.ebinterface.validation.web.pages.BasePage;
-import at.ebinterface.validation.web.pages.LabsPage;
 import at.ebinterface.validation.web.pages.PrintViewPage;
-import at.ebinterface.validation.web.pages.ServicePage;
-import at.ebinterface.validation.web.pages.StartPage;
 import net.sf.jasperreports.engine.JasperCompileManager;
 import net.sf.jasperreports.engine.JasperReport;
 import net.sf.jasperreports.engine.design.JasperDesign;
@@ -34,7 +30,6 @@ import net.sf.jasperreports.engine.xml.JRXmlLoader;
  */
 public class ValidationApplication extends WebApplication
 {
-
   /**
    * Defines whether the application shall be started in develop or deployment mode
    */
@@ -42,7 +37,10 @@ public class ValidationApplication extends WebApplication
 
   private static final Logger LOG = LoggerFactory.getLogger (ValidationApplication.class.getName ());
 
-  private static final String APP_PATH;
+  /**
+   * The application mode or <code>null</code> for the default mode.
+   */
+  private static final EAppMode APP_MODE;
 
   /**
    * The favicon used in BasePage.html.
@@ -55,19 +53,16 @@ public class ValidationApplication extends WebApplication
     try
     {
       final URL url = ValidationApplication.class.getResource ("/keystore.jks");
-      LOG.info ("Setting key store reference to {}", url.getPath ());
+      LOG.info ("Setting key store reference to " + url.getPath ());
       System.setProperty ("javax.net.ssl.trustStore", url.getPath ());
       System.setProperty ("javax.net.ssl.trustStorePassword", "");
-
     }
     catch (final Exception e1)
     {
       throw new RuntimeException ("Error while reading SSL Keystore. Unable to proceed.", e1);
     }
 
-    APP_PATH = System.getenv ("APPLICATION_PATH");
-    if (StringHelper.isEmpty (APP_PATH))
-      LOG.debug ("APPLICATION_PATH not set, always returning default homepage");
+    APP_MODE = EAppMode.autoDetect ();
   }
 
   /**
@@ -135,8 +130,8 @@ public class ValidationApplication extends WebApplication
     getMarkupSettings ().setDefaultMarkupEncoding (StandardCharsets.UTF_8.name ());
     getRequestCycleSettings ().setResponseRequestEncoding (StandardCharsets.UTF_8.name ());
 
-    mountPage ("/service", ServicePage.class);
-    mountPage ("/labs", LabsPage.class);
+    for (final EAppMode eAppMode : EAppMode.values ())
+      mountPage ("/" + eAppMode.getID (), eAppMode.getHomePageClass ());
   }
 
   /**
@@ -154,24 +149,6 @@ public class ValidationApplication extends WebApplication
   @Override
   public Class <? extends Page> getHomePage ()
   {
-    // https://gitlab.ecosio.com/misc/austriapro/issues/11
-    Class <? extends Page> homePage = StartPage.class;
-
-    if (StringHelper.isNotEmpty (APP_PATH))
-      switch (APP_PATH)
-      {
-        case "service" ->
-        {
-          LOG.debug ("Homepage is ServicePage");
-          homePage = ServicePage.class;
-        }
-        case "labs" ->
-        {
-          LOG.debug ("Homepage is LabsPage");
-          homePage = LabsPage.class;
-        }
-        default -> LOG.info ("Could not determine type of landing page, using startpage");
-      }
-    return homePage;
+    return APP_MODE.getHomePageClass ();
   }
 }

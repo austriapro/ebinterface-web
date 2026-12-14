@@ -6,7 +6,7 @@
 		</encoder>
 	</appender>
 
-	<logger name="at.ebinterface.validation" level="debug" />
+	<logger name="at.ebinterface.validation" level="info" />
 
 	<root>
 		<level value="info" />

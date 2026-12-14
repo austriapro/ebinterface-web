@@ -115,7 +115,7 @@ final class LabsForm extends Form <Object>
 
     if (validationResult.getDeterminedEbInterfaceVersion () == null)
     {
-      error ("Das XML kann nicht verarbeitet werden, das es keiner ebInterface Version entspricht.");
+      error ("Das XML kann nicht verarbeitet werden, das es keiner bekannten ebInterface Version entspricht.");
       onError ();
       return;
     }
