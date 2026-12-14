@@ -49,7 +49,7 @@ import at.austriapro.ebinterface.ubl.to.EbInterface50ToInvoiceConverter;
 import at.austriapro.ebinterface.ubl.to.EbInterface60ToInvoiceConverter;
 import at.austriapro.ebinterface.ubl.to.EbInterface61ToInvoiceConverter;
 import at.ebinterface.validation.exception.NamespaceUnknownException;
-import at.ebinterface.validation.parser.CustomParser;
+import at.ebinterface.validation.parser.EbiVersion;
 import at.ebinterface.validation.web.Constants;
 import at.ebinterface.validation.web.pages.convert.result.ResultPageEbiToUbl;
 import at.ebinterface.validation.web.panels.ConversionError;
@@ -136,7 +136,7 @@ public final class EbiToUblForm extends Form <Object>
     EEbInterfaceVersion eVersion = null;
     try
     {
-      eVersion = CustomParser.INSTANCE.getEbInterfaceDetails (aDoc).getVersion ();
+      eVersion = EbiVersion.getEbInterfaceDetails (aDoc).getVersion ();
     }
     catch (final NamespaceUnknownException e1)
     {
@@ -153,7 +153,9 @@ public final class EbiToUblForm extends Form <Object>
     if (!POSSIBLE_EBI_VERSIONS.contains (eVersion))
     {
       error ("Es können nur ebInterface-Dateien in den folgenden Versionen konvertiert werden: " +
-             StringImplode.getImplodedMapped (", ", POSSIBLE_EBI_VERSIONS, x -> x.getVersion ().getAsString (false, true)));
+             StringImplode.getImplodedMapped (", ",
+                                              POSSIBLE_EBI_VERSIONS,
+                                              x -> x.getVersion ().getAsString (false, true)));
       onError ();
       return;
     }
@@ -163,34 +165,17 @@ public final class EbiToUblForm extends Form <Object>
     // Parse ebInterface against XSD
     final ErrorList aErrorList = new ErrorList ();
     final ValidationEventHandler aValidationHdl = new WrappedCollectingValidationEventHandler (aErrorList);
-    final Object aParsedInvoice;
-    switch (eVersion)
+    final Object aParsedInvoice = switch (eVersion)
     {
-      case V40:
-        aParsedInvoice = new EbInterface40Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
-        break;
-      case V41:
-        aParsedInvoice = new EbInterface41Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
-        break;
-      case V42:
-        aParsedInvoice = new EbInterface42Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
-        break;
-      case V43:
-        aParsedInvoice = new EbInterface43Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
-        break;
-      case V50:
-        aParsedInvoice = new EbInterface50Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
-        break;
-      case V60:
-        aParsedInvoice = new EbInterface60Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
-        break;
-      case V61:
-        aParsedInvoice = new EbInterface61Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
-        break;
-      default:
-        throw new IllegalStateException ("Internal inconsistency: " + eVersion);
-    }
-
+      case V40 -> new EbInterface40Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
+      case V41 -> new EbInterface41Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
+      case V42 -> new EbInterface42Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
+      case V43 -> new EbInterface43Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
+      case V50 -> new EbInterface50Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
+      case V60 -> new EbInterface60Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
+      case V61 -> new EbInterface61Marshaller ().setValidationEventHandler (aValidationHdl).read (uploadedData);
+      default -> throw new IllegalStateException ("Internal inconsistency: " + eVersion);
+    };
     final Locale aDisplayLocale = Constants.DE_AT;
     final Locale aContentLocale = Constants.DE_AT;
 
@@ -205,42 +190,24 @@ public final class EbiToUblForm extends Form <Object>
 
     LOGGER.info ("Converting ebInterface " + eVersion.getVersion ().getAsString () + " to UBL Invoice");
 
-    final InvoiceType aUBLInvoice;
-    // Convert ebInterface to UBL
-    switch (eVersion)
+    final InvoiceType aUBLInvoice = switch (eVersion)
     {
-      case V40:
-        aUBLInvoice = new EbInterface40ToInvoiceConverter (aDisplayLocale,
-                                                           aContentLocale).convertInvoice ((Ebi40InvoiceType) aParsedInvoice);
-        break;
-      case V41:
-        aUBLInvoice = new EbInterface41ToInvoiceConverter (aDisplayLocale,
-                                                           aContentLocale).convertInvoice ((Ebi41InvoiceType) aParsedInvoice);
-        break;
-      case V42:
-        aUBLInvoice = new EbInterface42ToInvoiceConverter (aDisplayLocale,
-                                                           aContentLocale).convertInvoice ((Ebi42InvoiceType) aParsedInvoice);
-        break;
-      case V43:
-        aUBLInvoice = new EbInterface43ToInvoiceConverter (aDisplayLocale,
-                                                           aContentLocale).convertInvoice ((Ebi43InvoiceType) aParsedInvoice);
-        break;
-      case V50:
-        aUBLInvoice = new EbInterface50ToInvoiceConverter (aDisplayLocale,
-                                                           aContentLocale).convertInvoice ((Ebi50InvoiceType) aParsedInvoice);
-        break;
-      case V60:
-        aUBLInvoice = new EbInterface60ToInvoiceConverter (aDisplayLocale,
-                                                           aContentLocale).convertInvoice ((Ebi60InvoiceType) aParsedInvoice);
-        break;
-      case V61:
-        aUBLInvoice = new EbInterface61ToInvoiceConverter (aDisplayLocale,
-                                                           aContentLocale).convertInvoice ((Ebi61InvoiceType) aParsedInvoice);
-        break;
-      default:
-        throw new IllegalStateException ("This ebInterface version is unknown: " + eVersion);
-    }
-
+      case V40 -> new EbInterface40ToInvoiceConverter (aDisplayLocale, aContentLocale).convertInvoice (
+                                                                                                                 (Ebi40InvoiceType) aParsedInvoice);
+      case V41 -> new EbInterface41ToInvoiceConverter (aDisplayLocale, aContentLocale).convertInvoice (
+                                                                                                                 (Ebi41InvoiceType) aParsedInvoice);
+      case V42 -> new EbInterface42ToInvoiceConverter (aDisplayLocale, aContentLocale).convertInvoice (
+                                                                                                                 (Ebi42InvoiceType) aParsedInvoice);
+      case V43 -> new EbInterface43ToInvoiceConverter (aDisplayLocale, aContentLocale).convertInvoice (
+                                                                                                                 (Ebi43InvoiceType) aParsedInvoice);
+      case V50 -> new EbInterface50ToInvoiceConverter (aDisplayLocale, aContentLocale).convertInvoice (
+                                                                                                                 (Ebi50InvoiceType) aParsedInvoice);
+      case V60 -> new EbInterface60ToInvoiceConverter (aDisplayLocale, aContentLocale).convertInvoice (
+                                                                                                                 (Ebi60InvoiceType) aParsedInvoice);
+      case V61 -> new EbInterface61ToInvoiceConverter (aDisplayLocale, aContentLocale).convertInvoice (
+                                                                                                                 (Ebi61InvoiceType) aParsedInvoice);
+      default -> throw new IllegalStateException ("This ebInterface version is unknown: " + eVersion);
+    };
     // Check if the result is okay or not
     final IErrorList aUBLErrorList = UBL21Marshaller.invoice ().validate (aUBLInvoice);
 

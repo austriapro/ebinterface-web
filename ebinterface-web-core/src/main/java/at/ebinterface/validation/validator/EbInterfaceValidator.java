@@ -39,7 +39,6 @@ import com.helger.xml.transform.TransformResultFactory;
 import com.helger.xml.transform.TransformSourceFactory;
 
 import at.ebinterface.validation.exception.NamespaceUnknownException;
-import at.ebinterface.validation.parser.CustomParser;
 import at.ebinterface.validation.parser.EbiVersion;
 import at.ebinterface.validation.rtr.VerificationServiceInvoker;
 import at.ebinterface.validation.rtr.generated.VerifyDocumentRequest;
@@ -137,7 +136,7 @@ public class EbInterfaceValidator
     final EbiVersion version;
     try
     {
-      version = CustomParser.INSTANCE.getEbInterfaceDetails (aDoc);
+      version = EbiVersion.getEbInterfaceDetails (aDoc);
       result.setDeterminedEbInterfaceVersion (version);
     }
     catch (final NamespaceUnknownException ex)

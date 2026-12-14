@@ -49,7 +49,7 @@ import at.austriapro.ebinterface.xrechnung.to.ubl.EbInterface50ToXRechnungUBLCon
 import at.austriapro.ebinterface.xrechnung.to.ubl.EbInterface60ToXRechnungUBLConverter;
 import at.austriapro.ebinterface.xrechnung.to.ubl.EbInterface61ToXRechnungUBLConverter;
 import at.ebinterface.validation.exception.NamespaceUnknownException;
-import at.ebinterface.validation.parser.CustomParser;
+import at.ebinterface.validation.parser.EbiVersion;
 import at.ebinterface.validation.web.Constants;
 import at.ebinterface.validation.web.pages.convert.result.ResultPageEbiToXRechnung;
 import at.ebinterface.validation.web.panels.ConversionError;
@@ -136,7 +136,7 @@ public final class EbiToXRechnungForm extends Form <Object>
     EEbInterfaceVersion eVersion;
     try
     {
-      eVersion = CustomParser.INSTANCE.getEbInterfaceDetails (aDoc).getVersion ();
+      eVersion = EbiVersion.getEbInterfaceDetails (aDoc).getVersion ();
     }
     catch (final NamespaceUnknownException e1)
     {

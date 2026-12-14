@@ -20,7 +20,6 @@ import com.helger.xsds.xmldsig.CXMLDSig;
  */
 public class CustomHandler
 {
-
   // ebInterface Namespace
   private String foundNameSpace;
   // Indicates whether the file is signed or not
@@ -61,15 +60,6 @@ public class CustomHandler
     }
   }
 
-  public void parse (@Nullable final Node node)
-  {
-    foundNameSpace = "";
-    containsSignature = false;
-    signatureNamespacePrefix = "";
-    if (node != null)
-      _parseRecursive (node);
-  }
-
   @NonNull
   public String getFoundNameSpace ()
   {
@@ -85,5 +75,14 @@ public class CustomHandler
   public String getSignatureNamespacePrefix ()
   {
     return signatureNamespacePrefix;
+  }
+
+  public void parse (@Nullable final Node node)
+  {
+    foundNameSpace = "";
+    containsSignature = false;
+    signatureNamespacePrefix = "";
+    if (node != null)
+      _parseRecursive (node);
   }
 }

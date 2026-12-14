@@ -14,7 +14,7 @@ import com.helger.ebinterface.EEbInterfaceVersion;
 import com.helger.xml.serialize.read.DOMReader;
 
 import at.ebinterface.validation.exception.NamespaceUnknownException;
-import at.ebinterface.validation.parser.CustomParser;
+import at.ebinterface.validation.parser.EbiVersion;
 
 /**
  * Used to test the custom parser class
@@ -27,7 +27,6 @@ public class CustomParserTest
   @Test
   public void testCustomParser () throws NamespaceUnknownException
   {
-
     // invalid text input
     InputStream inputStream = this.getClass ().getResourceAsStream ("/ebinterface/2p2/textdummy.txt");
     assertNotNull (inputStream);
@@ -36,7 +35,7 @@ public class CustomParserTest
 
     try
     {
-      CustomParser.INSTANCE.getEbInterfaceDetails (null);
+      EbiVersion.getEbInterfaceDetails (null);
       fail ();
     }
     catch (final NamespaceUnknownException ne)
@@ -52,7 +51,7 @@ public class CustomParserTest
 
     try
     {
-      CustomParser.INSTANCE.getEbInterfaceDetails (source);
+      EbiVersion.getEbInterfaceDetails (source);
     }
     catch (final NamespaceUnknownException ne)
     {
@@ -67,7 +66,7 @@ public class CustomParserTest
 
     try
     {
-      CustomParser.INSTANCE.getEbInterfaceDetails (source);
+      EbiVersion.getEbInterfaceDetails (source);
     }
     catch (final NamespaceUnknownException ne)
     {
@@ -80,40 +79,40 @@ public class CustomParserTest
     assertNotNull (inputStream);
     source = DOMReader.readXMLDOM (inputStream);
 
-    assertEquals (EEbInterfaceVersion.V30, CustomParser.INSTANCE.getEbInterfaceDetails (source).getVersion ());
+    assertEquals (EEbInterfaceVersion.V30, EbiVersion.getEbInterfaceDetails (source).getVersion ());
 
     // 3p02
     inputStream = this.getClass ().getResourceAsStream ("/ebinterface/3p02/InvoiceExample2.xml");
     assertNotNull (inputStream);
     source = DOMReader.readXMLDOM (inputStream);
 
-    assertEquals (EEbInterfaceVersion.V302, CustomParser.INSTANCE.getEbInterfaceDetails (source).getVersion ());
+    assertEquals (EEbInterfaceVersion.V302, EbiVersion.getEbInterfaceDetails (source).getVersion ());
 
     inputStream = this.getClass ().getResourceAsStream ("/ebinterface/3p02/InvoiceExample1.xml");
     assertNotNull (inputStream);
     source = DOMReader.readXMLDOM (inputStream);
 
-    assertEquals (EEbInterfaceVersion.V302, CustomParser.INSTANCE.getEbInterfaceDetails (source).getVersion ());
+    assertEquals (EEbInterfaceVersion.V302, EbiVersion.getEbInterfaceDetails (source).getVersion ());
 
     // 4p0
     inputStream = this.getClass ().getResourceAsStream ("/ebinterface/4p0/testinstance-valid-schema.xml");
     assertNotNull (inputStream);
     source = DOMReader.readXMLDOM (inputStream);
 
-    assertEquals (EEbInterfaceVersion.V40, CustomParser.INSTANCE.getEbInterfaceDetails (source).getVersion ());
+    assertEquals (EEbInterfaceVersion.V40, EbiVersion.getEbInterfaceDetails (source).getVersion ());
 
     // 4p1
     inputStream = this.getClass ().getResourceAsStream ("/ebinterface/4p1/ebInterface_4p1_sample.xml");
     assertNotNull (inputStream);
     source = DOMReader.readXMLDOM (inputStream);
 
-    assertEquals (EEbInterfaceVersion.V41, CustomParser.INSTANCE.getEbInterfaceDetails (source).getVersion ());
+    assertEquals (EEbInterfaceVersion.V41, EbiVersion.getEbInterfaceDetails (source).getVersion ());
 
     // 4p3
     inputStream = this.getClass ().getResourceAsStream ("/ebinterface/4p3/ebInterface_4p3_sample.xml");
     assertNotNull (inputStream);
     source = DOMReader.readXMLDOM (inputStream);
 
-    assertEquals (EEbInterfaceVersion.V43, CustomParser.INSTANCE.getEbInterfaceDetails (source).getVersion ());
+    assertEquals (EEbInterfaceVersion.V43, EbiVersion.getEbInterfaceDetails (source).getVersion ());
   }
 }
