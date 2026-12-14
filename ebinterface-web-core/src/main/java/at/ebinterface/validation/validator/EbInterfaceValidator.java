@@ -38,7 +38,6 @@ import com.helger.xml.serialize.write.XMLMaskHelper;
 import com.helger.xml.transform.TransformResultFactory;
 import com.helger.xml.transform.TransformSourceFactory;
 
-import at.ebinterface.validation.exception.NamespaceUnknownException;
 import at.ebinterface.validation.parser.EbiVersion;
 import at.ebinterface.validation.rtr.VerificationServiceInvoker;
 import at.ebinterface.validation.rtr.generated.VerifyDocumentRequest;
@@ -133,17 +132,13 @@ public class EbInterfaceValidator
     }
 
     // Step 1 - determine the correct ebInterface version
-    final EbiVersion version;
-    try
+    final EbiVersion version = EbiVersion.getEbInterfaceDetails (aDoc);
+    if (version == null)
     {
-      version = EbiVersion.getEbInterfaceDetails (aDoc);
-      result.setDeterminedEbInterfaceVersion (version);
-    }
-    catch (final NamespaceUnknownException ex)
-    {
-      result.setSchemaValidationErrorMessage (ex.getMessage ());
+      result.setSchemaValidationErrorMessage ("Der Namespace des XML-Wurzelelements konnte nicht bestimmt werden.");
       return result;
     }
+    result.setDeterminedEbInterfaceVersion (version);
 
     LOGGER.info ("XML determined as " + version.getCaption ());
 

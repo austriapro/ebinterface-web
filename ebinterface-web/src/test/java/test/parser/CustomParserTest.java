@@ -3,7 +3,6 @@ package test.parser;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
-import static org.junit.Assert.fail;
 
 import java.io.InputStream;
 
@@ -13,7 +12,6 @@ import org.w3c.dom.Document;
 import com.helger.ebinterface.EEbInterfaceVersion;
 import com.helger.xml.serialize.read.DOMReader;
 
-import at.ebinterface.validation.exception.NamespaceUnknownException;
 import at.ebinterface.validation.parser.EbiVersion;
 
 /**
@@ -25,7 +23,7 @@ public class CustomParserTest
 {
 
   @Test
-  public void testCustomParser () throws NamespaceUnknownException
+  public void testCustomParser ()
   {
     // invalid text input
     InputStream inputStream = this.getClass ().getResourceAsStream ("/ebinterface/2p2/textdummy.txt");
@@ -33,46 +31,21 @@ public class CustomParserTest
     Document source = DOMReader.readXMLDOM (inputStream);
     assertNull (source);
 
-    try
-    {
-      EbiVersion.getEbInterfaceDetails (null);
-      fail ();
-    }
-    catch (final NamespaceUnknownException ne)
-    {
-      assertNotNull (ne);
-      System.out.println (ne.getMessage ());
-    }
+    assertNull (EbiVersion.getEbInterfaceDetails (null));
 
     // Invalid binary dummy
     inputStream = this.getClass ().getResourceAsStream ("/ebinterface/2p2/binarydummy.jpg");
     assertNotNull (inputStream);
     source = DOMReader.readXMLDOM (inputStream);
 
-    try
-    {
-      EbiVersion.getEbInterfaceDetails (source);
-    }
-    catch (final NamespaceUnknownException ne)
-    {
-      assertNotNull (ne);
-      System.out.println (ne.getMessage ());
-    }
+    assertNull (EbiVersion.getEbInterfaceDetails (source));
 
     // 2p2 - invalid
     inputStream = this.getClass ().getResourceAsStream ("/ebinterface/2p2/Instance_2p2.xml");
     assertNotNull (inputStream);
     source = DOMReader.readXMLDOM (inputStream);
 
-    try
-    {
-      EbiVersion.getEbInterfaceDetails (source);
-    }
-    catch (final NamespaceUnknownException ne)
-    {
-      assertNotNull (ne);
-      System.out.println (ne.getMessage ());
-    }
+    assertNull (EbiVersion.getEbInterfaceDetails (source));
 
     // 3p0
     inputStream = this.getClass ().getResourceAsStream ("/ebinterface/3p0/ebInterface_Instance_withExtension.xml");

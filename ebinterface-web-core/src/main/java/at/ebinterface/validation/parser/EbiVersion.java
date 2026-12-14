@@ -6,13 +6,12 @@
 package at.ebinterface.validation.parser;
 
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import org.w3c.dom.Document;
 
 import com.helger.annotation.Nonempty;
 import com.helger.base.string.StringHelper;
 import com.helger.ebinterface.EEbInterfaceVersion;
-
-import at.ebinterface.validation.exception.NamespaceUnknownException;
 
 public class EbiVersion
 {
@@ -60,17 +59,14 @@ public class EbiVersion
    * Determines the correct ebInterface version
    *
    * @param aDoc
-   *        XML document to parse
-   * @return version and never <code>null</code>
-   * @throws NamespaceUnknownException
-   *         In case an unsupported ebInterface document was provided
+   *        XML document to parse. May be <code>null</code>.
+   * @return The version or <code>null</code> if the document is not a supported ebInterface
+   *         document.
    */
-  @NonNull
-  public static EbiVersion getEbInterfaceDetails (@NonNull final Document aDoc) throws NamespaceUnknownException
+  @Nullable
+  public static EbiVersion getEbInterfaceDetails (@Nullable final Document aDoc)
   {
-    // Instantiate per call to avoid threading issues
-    final CustomHandler customHandler = new CustomHandler ();
-    customHandler.parse (aDoc);
+    final EbiDeterminator customHandler = EbiDeterminator.parse (aDoc);
   
     // Map it to an enumeration
     final String sFoundNS = customHandler.getFoundNameSpace ();
@@ -83,6 +79,6 @@ public class EbiVersion
           return new EbiVersion (v, customHandler.isContainsSignature (), customHandler.getSignatureNamespacePrefix ());
         }
   
-    throw new NamespaceUnknownException ("Der Namespace des XML-Wurzelelements konnte nicht bestimmt werden.");
+    return null;
   }
 }

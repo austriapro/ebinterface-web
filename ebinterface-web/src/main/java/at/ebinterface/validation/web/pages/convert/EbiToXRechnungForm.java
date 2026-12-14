@@ -48,7 +48,6 @@ import at.austriapro.ebinterface.xrechnung.to.ubl.EbInterface43ToXRechnungUBLCon
 import at.austriapro.ebinterface.xrechnung.to.ubl.EbInterface50ToXRechnungUBLConverter;
 import at.austriapro.ebinterface.xrechnung.to.ubl.EbInterface60ToXRechnungUBLConverter;
 import at.austriapro.ebinterface.xrechnung.to.ubl.EbInterface61ToXRechnungUBLConverter;
-import at.ebinterface.validation.exception.NamespaceUnknownException;
 import at.ebinterface.validation.parser.EbiVersion;
 import at.ebinterface.validation.web.Constants;
 import at.ebinterface.validation.web.pages.convert.result.ResultPageEbiToXRechnung;
@@ -133,23 +132,15 @@ public final class EbiToXRechnungForm extends Form <Object>
     }
 
     // Step 1 - determine the correct ebInterface version
-    EEbInterfaceVersion eVersion;
-    try
-    {
-      eVersion = EbiVersion.getEbInterfaceDetails (aDoc).getVersion ();
-    }
-    catch (final NamespaceUnknownException e1)
-    {
-      eVersion = null;
-    }
-
-    if (eVersion == null)
+    final EbiVersion aEbiVersion = EbiVersion.getEbInterfaceDetails (aDoc);
+    if (aEbiVersion == null)
     {
       error ("Die hochgeladene Datei konnte nicht als ebInterface-Datei interpretiert werden.");
       onError ();
       return;
     }
 
+    final EEbInterfaceVersion eVersion = aEbiVersion.getVersion ();
     if (!POSSIBLE_EBI_VERSIONS.contains (eVersion))
     {
       error ("Es können nur ebInterface-Dateien in den folgenden Versionen konvertiert werden: " +

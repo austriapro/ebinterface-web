@@ -36,8 +36,7 @@ public class ValidationApplication extends WebApplication
 {
 
   /**
-   * Defines whether the application shall be started in develop or deployment
-   * mode
+   * Defines whether the application shall be started in develop or deployment mode
    */
   private static RuntimeConfigurationType CONFIGURATION_TYPE = RuntimeConfigurationType.DEPLOYMENT;
 
@@ -103,6 +102,7 @@ public class ValidationApplication extends WebApplication
     }
   }
 
+  @SuppressWarnings ("removal")
   @Override
   protected void init ()
   {
@@ -160,17 +160,17 @@ public class ValidationApplication extends WebApplication
     if (StringHelper.isNotEmpty (APP_PATH))
       switch (APP_PATH)
       {
-        case "service":
+        case "service" ->
+        {
           LOG.debug ("Homepage is ServicePage");
           homePage = ServicePage.class;
-          break;
-        case "labs":
+        }
+        case "labs" ->
+        {
           LOG.debug ("Homepage is LabsPage");
           homePage = LabsPage.class;
-          break;
-        default:
-          LOG.info ("Could not determine type of landing page, using startpage");
-          break;
+        }
+        default -> LOG.info ("Could not determine type of landing page, using startpage");
       }
     return homePage;
   }

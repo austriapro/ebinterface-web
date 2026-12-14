@@ -26,11 +26,10 @@ public class ConversionErrorPanel extends Panel
 
     final ICommonsOrderedMap <String, ICommonsList <String>> aMessagesPerPath = new CommonsLinkedHashMap <> ();
     for (final ConversionError aError : aErrors)
-      aMessagesPerPath.computeIfAbsent (aError.getPath (), k -> new CommonsArrayList <> ()).add (aError.getMessage ());
+      aMessagesPerPath.computeIfAbsent (aError.getPath (), _ -> new CommonsArrayList <> ()).add (aError.getMessage ());
 
     final int nPaths = aMessagesPerPath.size ();
-    add (new Label ("summary",
-                    aErrors.size () + " Fehler an " + nPaths + (nPaths == 1 ? " Stelle" : " Stellen")));
+    add (new Label ("summary", aErrors.size () + " Fehler an " + nPaths + (nPaths == 1 ? " Stelle" : " Stellen")));
 
     add (new ListView <> ("groups", new CommonsArrayList <> (aMessagesPerPath.keySet ()))
     {

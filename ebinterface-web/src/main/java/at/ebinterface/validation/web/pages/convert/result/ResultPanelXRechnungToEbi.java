@@ -49,7 +49,7 @@ public final class ResultPanelXRechnungToEbi extends Panel
       errorContainer.add (slog);
     }
 
-    add (new Link <Object> ("returnLink")
+    add (new Link <> ("returnLink")
     {
       @Override
       public void onClick ()
@@ -58,7 +58,7 @@ public final class ResultPanelXRechnungToEbi extends Panel
       }
     }.setVisibilityAllowed (returnPage != null));
 
-    final Link <Void> pdflink = new Link <Void> ("linkPDFDownload")
+    final Link <Void> pdflink = new Link <> ("linkPDFDownload")
     {
       @Override
       public void onClick ()
@@ -72,7 +72,8 @@ public final class ResultPanelXRechnungToEbi extends Panel
           }
         };
 
-        final ResourceStreamRequestHandler handler = new ResourceStreamRequestHandler (rstream, "ebInterface-Invoice.pdf");
+        final ResourceStreamRequestHandler handler = new ResourceStreamRequestHandler (rstream,
+                                                                                       "ebInterface-Invoice.pdf");
         getRequestCycle ().scheduleRequestHandlerAfterCurrent (handler);
       }
     };
@@ -80,7 +81,7 @@ public final class ResultPanelXRechnungToEbi extends Panel
     // Add a PDF-download button
     add (pdflink);
 
-    final Link <Void> xmllink = new Link <Void> ("linkXMLDownload")
+    final Link <Void> xmllink = new Link <> ("linkXMLDownload")
     {
       @Override
       public void onClick ()
@@ -94,7 +95,8 @@ public final class ResultPanelXRechnungToEbi extends Panel
           }
         };
 
-        final ResourceStreamRequestHandler handler = new ResourceStreamRequestHandler (rstream, "ebInterface-Invoice.xml");
+        final ResourceStreamRequestHandler handler = new ResourceStreamRequestHandler (rstream,
+                                                                                       "ebInterface-Invoice.xml");
         getRequestCycle ().scheduleRequestHandlerAfterCurrent (handler);
       }
     };

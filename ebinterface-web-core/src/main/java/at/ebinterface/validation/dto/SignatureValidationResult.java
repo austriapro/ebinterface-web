@@ -12,8 +12,8 @@ import at.ebinterface.validation.rtr.generated.SignatureInfoType;
 import at.ebinterface.validation.rtr.generated.VerifyDocumentResponse;
 
 /**
- * Used to represent the result of a signature validation based on the Web
- * Service response User: pl Date: 20.03.14 Time: 12:43
+ * Used to represent the result of a signature validation based on the Web Service response User: pl
+ * Date: 20.03.14 Time: 12:43
  */
 public class SignatureValidationResult implements Serializable
 {
@@ -26,8 +26,11 @@ public class SignatureValidationResult implements Serializable
   private String manifestText;
 
   /**
-   * Construct a new signature validation result based on the results returned
-   * by the RTR Web Service
+   * Construct a new signature validation result based on the results returned by the RTR Web
+   * Service
+   *
+   * @param result
+   *        SOAP call response
    */
   public SignatureValidationResult (final VerifyDocumentResponse result)
   {
