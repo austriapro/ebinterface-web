@@ -51,3 +51,53 @@ To build a docker image and push it to the docker hub, run the following command
 
 The image is built from the local WAR file in `ebinterface-web/target`, so run `mvn clean package` first.
 It contains a Docker `HEALTHCHECK` based on `/`, so the container is reported as `healthy` as soon as the web application answers.
+
+# News and noteworthy
+
+v2.0.1 - work in progress
+
+v2.0.0 - 2026-12-14
+* Moved to Java 25, Jakarta EE and the current ph-* stack (ph-commons 12, ph-oton 10, ph-ebinterface 8.2, peppol-commons 13, ph-ubl 10)
+* Updated to Wicket 10, JAXB 4 / JAX-WS 4 (Jakarta) and SLF4J 2
+* Added support for the validation and visualisation of ebInterface 6.0 and 6.1
+* PDF output: all ebInterface versions are upgraded to ebInterface 6.1 and rendered with a report tailored to 6.1; documents that cannot be upgraded are rendered with the generic report
+* Updated to the latest JasperReports 6.x
+* PDF report: fixed the title and base quantity, HTML encode field values in HTML markup text fields and let the VAT rate cells stretch
+* Added PDF generation to the labs page
+* ebInterface to XRechnung conversion now creates XRechnung 3.0 (via ebinterface-xrechnung-mapping 4.0.1)
+* Security: escaped the error field names and texts of the UBL/XRechnung conversion results (XSS)
+* Security: XML validation uses Apache Commons Secure XML, so external entities and DTDs are never resolved
+* A new XML Schema `Validator` is created per validation, as validators are not thread-safe
+* Improved the conversion error panel and avoided inline styles
+* The application mode (service or labs) is selected via the environment variable `APPLICATION_PATH` or the system property `application.path`
+* Removed the old start page, the ZUGFeRD report and the Schematron rules for ebInterface 4.x
+* The Docker image is based on Tomcat 10.1 with Temurin JRE 25 and has a `HEALTHCHECK`
+* Removed the Travis CI configuration
+
+v1.0.9 - 2020-04-01
+* Back to Java 8 as the baseline
+* Updated to ph-commons 9.4.1 and parent POM 1.11.1
+* Added the licence to the project
+* Added the JAX-WS dependencies
+
+v1.0.8 - 2019-10-14
+* Updated to Wicket 8
+
+v1.0.7 - 2019-10-01
+* Renamed module `ebinterface-core` to `ebinterface-web-core`
+* Added ebInterface to UBL conversion
+* Added ebInterface to XRechnung and XRechnung to ebInterface conversion
+* Added support for UBL CreditNotes
+* Extracted the Schematron validation to a separate tab
+* Added separate result pages for the conversions
+* Added a standalone Jetty runner for testing
+* Multi-version build and Docker `finalName` fix
+
+Before v1.0.7 (2015-2019, no release tags)
+* 2019-04: removed the ZUGFeRD conversion
+* 2018-09 to 2018-12: new layout of check.ebinterface.at, added validation of ebInterface 5.0, new service and labs pages
+* 2017-09: added Docker support
+* 2017-01: added validation of ebInterface 4.3
+* 2016-01: introduced ebInterface PDF rendering and the UBL to ebInterface mapping
+* 2015-12: added validation of ebInterface 4.2; made the RTR signature verification fail-safe
+* 2015-04-20: initial version 1.0.5 with validation of ebInterface 3.0, 3.02, 4.0 and 4.1 and HTML visualisation
